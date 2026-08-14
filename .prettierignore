@@ -1,0 +1,11 @@
+.next
+.codex
+.agents
+docs
+node_modules
+coverage
+playwright-report
+test-results
+.lighthouseci
+artifacts
+package-lock.json
