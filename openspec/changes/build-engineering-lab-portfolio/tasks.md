@@ -67,14 +67,14 @@
 
 ## 7. Static stack graph
 
-- [ ] 7.1 Build the graph data adapter that groups technologies and calculates only declared relationships.
-- [ ] 7.2 Implement the static technology node layout with recognizable approved icons, visible text labels, and responsive category composition.
-- [ ] 7.3 Implement the SVG route layer with deterministic paths, non-color relationship cues, and no decorative random edges.
-- [ ] 7.4 Add a semantic textual representation that exposes all categories and relationships without SVG, CSS effects, or JavaScript.
-- [ ] 7.5 Add unit tests for graph rendering, relationship mapping, accessible labels, icon treatment, and static fallback equivalence.
-- [ ] 7.6 Capture and inspect graph screenshots at mobile, tablet, desktop, 200% zoom, 400% reflow, and forced colors.
-- [ ] 7.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/smoke, axe, and `npm run build`.
-- [ ] 7.8 Record checkpoint evidence and confirm the diff is limited to the static graph before the checkpoint commit.
+- [x] 7.1 Build the graph data adapter that groups technologies and calculates only declared relationships.
+- [x] 7.2 Implement the static technology node layout with recognizable approved icons, visible text labels, and responsive category composition.
+- [x] 7.3 Implement the SVG route layer with deterministic paths, non-color relationship cues, and no decorative random edges.
+- [x] 7.4 Add a semantic textual representation that exposes all categories and relationships without SVG, CSS effects, or JavaScript.
+- [x] 7.5 Add unit tests for graph rendering, relationship mapping, accessible labels, icon treatment, and static fallback equivalence.
+- [x] 7.6 Capture and inspect graph screenshots at mobile, tablet, desktop, 200% zoom, 400% reflow, and forced colors.
+- [x] 7.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/smoke, axe, and `npm run build`.
+- [x] 7.8 Record checkpoint evidence and confirm the diff is limited to the static graph before the checkpoint commit.
 
 ## 8. Interactive graph with Motion
 

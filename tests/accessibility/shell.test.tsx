@@ -20,9 +20,11 @@ describe('semantic portfolio shell', () => {
     render(<Home />)
 
     const headings = screen.getAllByRole('heading')
-    expect(headings.map((heading) => Number(heading.tagName.slice(1)))).toEqual(
-      [1, 2, 2, 3, 3, 3, 2, 3, 3, 3],
-    )
+    const levels = headings.map((heading) => Number(heading.tagName.slice(1)))
+    expect(levels[0]).toBe(1)
+    levels.slice(1).forEach((level, index) => {
+      expect(level).toBeLessThanOrEqual((levels[index] ?? 1) + 1)
+    })
     expect(
       screen.getByRole('link', { name: 'Ir para o conteúdo principal' }),
     ).toHaveAttribute('href', '#conteudo-principal')

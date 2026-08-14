@@ -76,6 +76,9 @@ test('hero content and actions are available without JavaScript', async ({
     ).toBeVisible()
     await expect(page.getByText('INAC Sistemas')).toBeVisible()
     await expect(page.getByText('Supermercado Castanha')).toBeVisible()
+    await expect(
+      page.getByText('Contratos para componentes e estados de interface'),
+    ).toBeAttached()
   } finally {
     await context.close()
   }
@@ -211,6 +214,43 @@ test('@visual captures professional narrative and experience density', async ({
       fullPage: true,
     })
   }
+
+  expect(browserHealth.errors).toEqual([])
+})
+
+test('@visual captures static graph and fallback states', async ({
+  page,
+  browserHealth,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  const capture = async (name: string, width: number, height: number) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await page.locator('#stack').evaluate((section) => {
+      window.scrollTo({
+        top: section.getBoundingClientRect().top + window.scrollY - 72,
+      })
+    })
+
+    const path = `artifacts/checkpoint-07-graph-${name}.png`
+
+    if (width >= 1024) {
+      await page.locator('[data-technology-graph]').screenshot({ path })
+      return
+    }
+
+    await page.screenshot({ path })
+  }
+
+  await capture('desktop', 1440, 900)
+  await capture('mobile', 390, 844)
+  await capture('tablet', 820, 1180)
+  await capture('zoom-200', 720, 900)
+  await capture('reflow-400', 320, 720)
+
+  await page.emulateMedia({ forcedColors: 'active' })
+  await capture('forced-colors', 1440, 900)
 
   expect(browserHealth.errors).toEqual([])
 })

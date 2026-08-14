@@ -1,11 +1,5 @@
 const sections = [
   {
-    id: 'stack',
-    title: 'Stack conectada',
-    description:
-      'Tecnologias organizadas pelas relações que sustentam o produto.',
-  },
-  {
     id: 'projetos',
     title: 'Projetos',
     description:
@@ -28,7 +22,7 @@ export function ShellMap() {
         className="mb-[clamp(3rem,8vw,7rem)] max-w-[12ch] text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.06em]"
         id="shell-map-title"
       >
-        Estrutura do portfólio
+        Próximos módulos
       </h2>
       <ol className="border-border m-0 list-none border-t p-0">
         {sections.map((section) => (

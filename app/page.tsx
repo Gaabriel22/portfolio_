@@ -1,5 +1,6 @@
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
+import { StaticTechnologyGraph } from '@/components/graph/static-technology-graph'
 import { ExperienceSection } from '@/components/sections/experience-section'
 import { Hero } from '@/components/sections/hero'
 import { ProfessionalNarrative } from '@/components/sections/professional-narrative'
@@ -14,6 +15,7 @@ export default function Home() {
       <main className="outline-none" id="conteudo-principal" tabIndex={-1}>
         <Hero />
         <ProfessionalNarrative />
+        <StaticTechnologyGraph />
         <ExperienceSection />
         <ShellMap />
       </main>

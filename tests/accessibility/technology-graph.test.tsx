@@ -1,0 +1,34 @@
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+
+import { StaticTechnologyGraph } from '@/components/graph/static-technology-graph'
+import { portfolioContent } from '@/content'
+
+describe('static technology graph', () => {
+  it('renders every approved icon and visible graph label from typed content', () => {
+    const { container } = render(<StaticTechnologyGraph />)
+    const visualGraph = container.querySelector('[aria-hidden="true"]')
+
+    expect(visualGraph).toBeInTheDocument()
+    expect(visualGraph?.querySelectorAll('svg')).toHaveLength(26)
+    for (const technology of portfolioContent.technologies) {
+      expect(screen.getAllByText(technology.label)).toHaveLength(2)
+    }
+  })
+
+  it('provides complete semantic categories and relationship explanations', () => {
+    render(<StaticTechnologyGraph />)
+
+    for (const category of portfolioContent.technologyCategories) {
+      expect(
+        screen.getByRole('heading', { level: 3, name: category.label }),
+      ).toBeInTheDocument()
+    }
+    for (const relationship of portfolioContent.technologyRelationships) {
+      expect(screen.getByText(relationship.label)).toBeInTheDocument()
+    }
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Relações declaradas' }),
+    ).toBeInTheDocument()
+  })
+})
