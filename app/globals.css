@@ -1,26 +1,93 @@
 @import 'tailwindcss';
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import '../styles/tokens.css';
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--portfolio-canvas);
+  --color-surface: var(--portfolio-surface);
+  --color-surface-raised: var(--portfolio-surface-raised);
+  --color-foreground: var(--portfolio-text);
+  --color-muted: var(--portfolio-text-muted);
+  --color-accent: var(--portfolio-accent);
+  --color-accent-solid: var(--portfolio-accent-solid);
+  --color-danger: var(--portfolio-danger);
+  --color-border: var(--portfolio-border);
+  --color-border-subtle: var(--portfolio-border-subtle);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-code);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 20rem;
+  background: var(--portfolio-canvas);
+  scroll-padding-block-start: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: clip;
+  background:
+    linear-gradient(90deg, rgb(112 160 255 / 0.035) 1px, transparent 1px) 0 0 /
+      8rem 100%,
+    var(--portfolio-canvas);
+  color: var(--portfolio-text);
+  font-family: var(--font-display), sans-serif;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  position: fixed;
+  z-index: var(--layer-base);
+  inset: 0;
+  background: linear-gradient(120deg, rgb(112 160 255 / 0.05), transparent 36%);
+  content: '';
+  pointer-events: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  border-radius: var(--radius-control);
+  outline: var(--focus-width) solid var(--portfolio-accent);
+  outline-offset: 0.25rem;
+}
+
+::selection {
+  background: var(--portfolio-accent-solid);
+  color: var(--portfolio-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: var(--portfolio-canvas);
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body,
+  .site-header,
+  [data-engineering-instrument] {
+    background-image: none;
+  }
 }

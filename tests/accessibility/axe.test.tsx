@@ -2,14 +2,11 @@ import { render } from '@testing-library/react'
 import axe from 'axe-core'
 import { describe, expect, it } from 'vitest'
 
+import Home from '@/app/page'
+
 describe('axe component integration', () => {
-  it('reports no violations for semantic starter content', async () => {
-    const { container } = render(
-      <main>
-        <h1>Portfolio</h1>
-        <p>Base de acessibilidade automatizada.</p>
-      </main>,
-    )
+  it('reports no violations for the semantic portfolio shell', async () => {
+    const { container } = render(<Home />)
 
     const results = await axe.run(container, {
       rules: {

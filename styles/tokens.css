@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --portfolio-canvas: #090b0f;
+  --portfolio-surface: #0f131a;
+  --portfolio-surface-raised: #151b24;
+  --portfolio-text: #f3f5f7;
+  --portfolio-text-muted: #b7c0ce;
+  --portfolio-accent: #70a0ff;
+  --portfolio-accent-solid: #1f5fe0;
+  --portfolio-danger: #ff6377;
+  --portfolio-border: #354153;
+  --portfolio-border-subtle: #242c38;
+  --font-display: var(--font-bricolage);
+  --font-code: var(--font-plex-mono);
+  --space-page: clamp(1rem, 3vw, 3rem);
+  --space-section: clamp(5rem, 12vw, 10rem);
+  --content-max: 90rem;
+  --measure: 66ch;
+  --radius-control: 0.25rem;
+  --radius-surface: 0.125rem;
+  --border-width: 1px;
+  --focus-width: 3px;
+  --duration-fast: 140ms;
+  --duration-medium: 260ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --layer-base: 0;
+  --layer-header: 20;
+  --layer-skip-link: 40;
+}

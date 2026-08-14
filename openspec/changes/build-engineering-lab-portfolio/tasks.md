@@ -33,15 +33,15 @@
 
 ## 4. Visual tokens and semantic shell
 
-- [ ] 4.1 Define graphite, off-white, neutral, blue-accent, semantic-state, typography, spacing, radius, border, motion, and z-index tokens in one theme.
-- [ ] 4.2 Test every planned foreground/background pair and lock only tokens meeting 4.5:1 text and 3:1 graphical/focus contrast requirements.
-- [ ] 4.3 Configure the approved display and mono font sources with minimal weights, stable fallbacks, and no runtime font CDN.
-- [ ] 4.4 Replace starter metadata, language, global CSS, and page wrapper with a semantic static shell containing skip link, header, single-line desktop navigation, main landmarks, and footer.
-- [ ] 4.5 Add global focus-visible, selection, forced-colors, text-spacing-safe, reduced-motion, and overflow protections.
-- [ ] 4.6 Add tests for landmarks, H1 count, heading order, document language, skip-link behavior, token contrast, and page-level horizontal overflow.
-- [ ] 4.7 Capture and inspect Playwright screenshots at 320px, mobile, tablet, desktop, and 2560px widths before accepting the shell.
-- [ ] 4.8 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright shell smoke, axe, and `npm run build`.
-- [ ] 4.9 Record checkpoint evidence and confirm the diff is limited to visual foundation and shell before the checkpoint commit.
+- [x] 4.1 Define graphite, off-white, neutral, blue-accent, semantic-state, typography, spacing, radius, border, motion, and z-index tokens in one theme.
+- [x] 4.2 Test every planned foreground/background pair and lock only tokens meeting 4.5:1 text and 3:1 graphical/focus contrast requirements.
+- [x] 4.3 Configure the approved display and mono font sources with minimal weights, stable fallbacks, and no runtime font CDN.
+- [x] 4.4 Replace starter metadata, language, global CSS, and page wrapper with a semantic static shell containing skip link, header, single-line desktop navigation, main landmarks, and footer.
+- [x] 4.5 Add global focus-visible, selection, forced-colors, text-spacing-safe, reduced-motion, and overflow protections.
+- [x] 4.6 Add tests for landmarks, H1 count, heading order, document language, skip-link behavior, token contrast, and page-level horizontal overflow.
+- [x] 4.7 Capture and inspect Playwright screenshots at 320px, mobile, tablet, desktop, and 2560px widths before accepting the shell.
+- [x] 4.8 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright shell smoke, axe, and `npm run build`.
+- [x] 4.9 Record checkpoint evidence and confirm the diff is limited to visual foundation and shell before the checkpoint commit.
 
 ## 5. Hero and professional proposition
 

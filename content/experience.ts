@@ -42,7 +42,7 @@ export const experience = [
 export const education = [
   {
     id: 'unip-ads',
-    institution: 'Universidade Paulista — UNIP',
+    institution: 'Universidade Paulista (UNIP)',
     credential: 'Análise e Desenvolvimento de Sistemas',
     completion: '2023',
     kind: 'degree',
