@@ -21,15 +21,15 @@
 
 ## 3. Source architecture and typed content
 
-- [ ] 3.1 Create responsibility-based directories for layout, sections, motion, graph, UI, content, SEO, schema, security, validation, styles, and tests.
-- [ ] 3.2 Define TypeScript contracts for profile, experience, education, technology categories, technology nodes, relationships, projects, evidence, and trusted external links.
-- [ ] 3.3 Add build-time validation for unique IDs, graph edge integrity, required public fields, allowed URL schemes and hosts, and enabled-project consistency.
-- [ ] 3.4 Populate factual Portuguese profile, experience, education, stack, contact, and project records from approved information without referencing the private source file.
-- [ ] 3.5 Make selected projects independently enabled and ordered, with explicit fiction disclosure data for Faro Energia.
-- [ ] 3.6 Add unit tests covering content validation, unsafe URLs, duplicate IDs, dangling relationships, and disabled project behavior.
-- [ ] 3.7 Present the enabled-project list and core public copy for Gabriel's content acceptance; update typed content from that decision before visual implementation.
-- [ ] 3.8 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused unit tests, and `npm run build`.
-- [ ] 3.9 Record checkpoint evidence and confirm the diff is limited to architecture and content before the checkpoint commit.
+- [x] 3.1 Create responsibility-based directories for layout, sections, motion, graph, UI, content, SEO, schema, security, validation, styles, and tests.
+- [x] 3.2 Define TypeScript contracts for profile, experience, education, technology categories, technology nodes, relationships, projects, evidence, and trusted external links.
+- [x] 3.3 Add build-time validation for unique IDs, graph edge integrity, required public fields, allowed URL schemes and hosts, and enabled-project consistency.
+- [x] 3.4 Populate factual Portuguese profile, experience, education, stack, contact, and project records from approved information without referencing the private source file.
+- [x] 3.5 Make selected projects independently enabled and ordered, with explicit fiction disclosure data for Faro Energia.
+- [x] 3.6 Add unit tests covering content validation, unsafe URLs, duplicate IDs, dangling relationships, and disabled project behavior.
+- [x] 3.7 Present the enabled-project list and core public copy for Gabriel's content acceptance; update typed content from that decision before visual implementation.
+- [x] 3.8 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused unit tests, and `npm run build`.
+- [x] 3.9 Record checkpoint evidence and confirm the diff is limited to architecture and content before the checkpoint commit.
 
 ## 4. Visual tokens and semantic shell
 
