@@ -45,14 +45,14 @@
 
 ## 5. Hero and professional proposition
 
-- [ ] 5.1 Implement a server-rendered asymmetric hero with Gabriel's name, role, concise proposition, one work intent, and one contact intent.
-- [ ] 5.2 Create the first engineering-laboratory visual composition using meaningful structural modules rather than particles, space, terminal, dashboard, or generic glow motifs.
-- [ ] 5.3 Ensure hero headline, proposition, and primary actions fit the initial viewport at representative desktop and mobile heights.
-- [ ] 5.4 Implement tactile hover, active, and focus states without adding automatic hero motion yet.
-- [ ] 5.5 Add unit and accessibility tests for hero content, CTA names, safe destinations, focus states, and no-JavaScript availability.
-- [ ] 5.6 Capture and manually inspect hero screenshots on mobile, desktop, wide desktop, forced colors, focus-visible, and no-JavaScript states.
-- [ ] 5.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/smoke, axe, and `npm run build`.
-- [ ] 5.8 Record checkpoint evidence and confirm the diff is limited to the hero before the checkpoint commit.
+- [x] 5.1 Implement a server-rendered asymmetric hero with Gabriel's name, role, concise proposition, one work intent, and one contact intent.
+- [x] 5.2 Create the first engineering-laboratory visual composition using meaningful structural modules rather than particles, space, terminal, dashboard, or generic glow motifs.
+- [x] 5.3 Ensure hero headline, proposition, and primary actions fit the initial viewport at representative desktop and mobile heights.
+- [x] 5.4 Implement tactile hover, active, and focus states without adding automatic hero motion yet.
+- [x] 5.5 Add unit and accessibility tests for hero content, CTA names, safe destinations, focus states, and no-JavaScript availability.
+- [x] 5.6 Capture and manually inspect hero screenshots on mobile, desktop, wide desktop, forced colors, focus-visible, and no-JavaScript states.
+- [x] 5.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/smoke, axe, and `npm run build`.
+- [x] 5.8 Record checkpoint evidence and confirm the diff is limited to the hero before the checkpoint commit.
 
 ## 6. Professional narrative and experience
 

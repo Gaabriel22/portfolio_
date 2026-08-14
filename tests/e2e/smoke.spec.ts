@@ -53,8 +53,90 @@ test('shell does not create page-level horizontal overflow', async ({
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth)
 })
 
+test('hero content and actions are available without JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+  })
+  const page = await context.newPage()
+
+  try {
+    await page.goto('/')
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Gabriel Amaral' }),
+    ).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: 'Conhecer meu trabalho' }),
+    ).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: 'Conversar sobre um projeto' }),
+    ).toBeVisible()
+  } finally {
+    await context.close()
+  }
+})
+
+test('hero primary action exposes a visible focus indicator', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  const primaryAction = page.getByRole('link', {
+    name: 'Conhecer meu trabalho',
+  })
+  await primaryAction.focus()
+  await expect(primaryAction).toBeFocused()
+
+  const focusStyle = await primaryAction.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return {
+      outlineStyle: style.outlineStyle,
+      outlineWidth: Number.parseFloat(style.outlineWidth),
+    }
+  })
+
+  expect(focusStyle.outlineStyle).not.toBe('none')
+  expect(focusStyle.outlineWidth).toBeGreaterThanOrEqual(3)
+})
+
+test('hero copy and actions fit representative initial viewports', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+
+    const controls = [
+      page.getByRole('heading', { level: 1 }),
+      page.getByText(
+        'Transformo problemas complexos em produtos digitais claros, rápidos e confiáveis.',
+      ),
+      page.getByRole('link', { name: 'Conhecer meu trabalho' }),
+      page.getByRole('link', { name: 'Conversar sobre um projeto' }),
+    ]
+
+    for (const control of controls) {
+      const bounds = await control.boundingBox()
+      expect(bounds).not.toBeNull()
+      expect((bounds?.y ?? 0) + (bounds?.height ?? 0)).toBeLessThanOrEqual(
+        viewport.height,
+      )
+    }
+  }
+})
+
 test('@visual captures the responsive shell matrix', async ({
   page,
+  browser,
+  baseURL,
   browserHealth,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium-desktop')
@@ -78,10 +160,33 @@ test('@visual captures the responsive shell matrix', async ({
       await document.fonts.ready
     })
     await page.screenshot({
-      path: `artifacts/checkpoint-04-shell-${viewport.name}.png`,
+      path: `artifacts/checkpoint-05-hero-${viewport.name}.png`,
       fullPage: true,
     })
   }
+
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Conhecer meu trabalho' }).focus()
+  await page.screenshot({ path: 'artifacts/checkpoint-05-hero-focus.png' })
+
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.screenshot({
+    path: 'artifacts/checkpoint-05-hero-forced-colors.png',
+    fullPage: true,
+  })
+
+  const noScriptContext = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+  })
+  const noScriptPage = await noScriptContext.newPage()
+  await noScriptPage.goto('/')
+  await noScriptPage.screenshot({
+    path: 'artifacts/checkpoint-05-hero-no-javascript.png',
+    fullPage: true,
+  })
+  await noScriptContext.close()
 
   expect(browserHealth.errors).toEqual([])
 })

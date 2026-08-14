@@ -1,6 +1,7 @@
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
-import { ShellIntro } from '@/components/sections/shell-intro'
+import { Hero } from '@/components/sections/hero'
+import { ShellMap } from '@/components/sections/shell-map'
 import { SkipLink } from '@/components/ui/skip-link'
 
 export default function Home() {
@@ -9,7 +10,8 @@ export default function Home() {
       <SkipLink />
       <SiteHeader />
       <main className="outline-none" id="conteudo-principal" tabIndex={-1}>
-        <ShellIntro />
+        <Hero />
+        <ShellMap />
       </main>
       <SiteFooter />
     </div>
