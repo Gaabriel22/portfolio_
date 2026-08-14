@@ -6,12 +6,6 @@ const sections = [
       'Tecnologias organizadas pelas relações que sustentam o produto.',
   },
   {
-    id: 'experiencia',
-    title: 'Experiência',
-    description:
-      'Contexto, decisões e impacto em sistemas que operam no mundo real.',
-  },
-  {
     id: 'projetos',
     title: 'Projetos',
     description:

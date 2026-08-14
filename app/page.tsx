@@ -1,6 +1,8 @@
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
+import { ExperienceSection } from '@/components/sections/experience-section'
 import { Hero } from '@/components/sections/hero'
+import { ProfessionalNarrative } from '@/components/sections/professional-narrative'
 import { ShellMap } from '@/components/sections/shell-map'
 import { SkipLink } from '@/components/ui/skip-link'
 
@@ -11,6 +13,8 @@ export default function Home() {
       <SiteHeader />
       <main className="outline-none" id="conteudo-principal" tabIndex={-1}>
         <Hero />
+        <ProfessionalNarrative />
+        <ExperienceSection />
         <ShellMap />
       </main>
       <SiteFooter />

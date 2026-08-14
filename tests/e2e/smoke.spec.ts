@@ -74,6 +74,8 @@ test('hero content and actions are available without JavaScript', async ({
     await expect(
       page.getByRole('link', { name: 'Conversar sobre um projeto' }),
     ).toBeVisible()
+    await expect(page.getByText('INAC Sistemas')).toBeVisible()
+    await expect(page.getByText('Supermercado Castanha')).toBeVisible()
   } finally {
     await context.close()
   }
@@ -187,6 +189,28 @@ test('@visual captures the responsive shell matrix', async ({
     fullPage: true,
   })
   await noScriptContext.close()
+
+  expect(browserHealth.errors).toEqual([])
+})
+
+test('@visual captures professional narrative and experience density', async ({
+  page,
+  browserHealth,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  for (const viewport of [
+    { name: 'mobile', width: 390, height: 844 },
+    { name: 'desktop', width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+    await expect(page.locator('#experiencia')).toBeVisible()
+    await page.screenshot({
+      path: `artifacts/checkpoint-06-page-${viewport.name}.png`,
+      fullPage: true,
+    })
+  }
 
   expect(browserHealth.errors).toEqual([])
 })

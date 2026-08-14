@@ -56,14 +56,14 @@
 
 ## 6. Professional narrative and experience
 
-- [ ] 6.1 Implement a concise server-rendered professional proposition section with concrete full-stack scope and no unsupported expertise claim.
-- [ ] 6.2 Implement experience as an engineering-capability progression rather than a generic card grid or decorative timeline.
-- [ ] 6.3 Preserve confidential-work restrictions and avoid private interfaces, URLs, code, clients, users, and invented impact metrics.
-- [ ] 6.4 Implement education and supporting professional facts only where they strengthen the narrative and remain scannable.
-- [ ] 6.5 Add tests for factual content, chronological ordering, disabled data, semantic headings, and no-JavaScript reading order.
-- [ ] 6.6 Capture and inspect desktop/mobile screenshots for hierarchy, density, text wrapping, and absence of repetitive layout families.
-- [ ] 6.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/smoke, axe, and `npm run build`.
-- [ ] 6.8 Record checkpoint evidence and confirm the diff is limited to professional narrative and experience before the checkpoint commit.
+- [x] 6.1 Implement a concise server-rendered professional proposition section with concrete full-stack scope and no unsupported expertise claim.
+- [x] 6.2 Implement experience as an engineering-capability progression rather than a generic card grid or decorative timeline.
+- [x] 6.3 Preserve confidential-work restrictions and avoid private interfaces, URLs, code, clients, users, and invented impact metrics.
+- [x] 6.4 Implement education and supporting professional facts only where they strengthen the narrative and remain scannable.
+- [x] 6.5 Add tests for factual content, chronological ordering, disabled data, semantic headings, and no-JavaScript reading order.
+- [x] 6.6 Capture and inspect desktop/mobile screenshots for hierarchy, density, text wrapping, and absence of repetitive layout families.
+- [x] 6.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/smoke, axe, and `npm run build`.
+- [x] 6.8 Record checkpoint evidence and confirm the diff is limited to professional narrative and experience before the checkpoint commit.
 
 ## 7. Static stack graph
 

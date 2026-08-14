@@ -21,7 +21,7 @@ describe('semantic portfolio shell', () => {
 
     const headings = screen.getAllByRole('heading')
     expect(headings.map((heading) => Number(heading.tagName.slice(1)))).toEqual(
-      [1, 2, 3, 3, 3, 3],
+      [1, 2, 2, 3, 3, 3, 2, 3, 3, 3],
     )
     expect(
       screen.getByRole('link', { name: 'Ir para o conteúdo principal' }),
