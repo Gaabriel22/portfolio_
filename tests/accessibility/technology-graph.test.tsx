@@ -7,12 +7,16 @@ import { portfolioContent } from '@/content'
 describe('static technology graph', () => {
   it('renders every approved icon and visible graph label from typed content', () => {
     const { container } = render(<StaticTechnologyGraph />)
-    const visualGraph = container.querySelector('[aria-hidden="true"]')
+    const visualGraph = container.querySelector('[data-technology-graph]')
 
     expect(visualGraph).toBeInTheDocument()
     expect(visualGraph?.querySelectorAll('svg')).toHaveLength(26)
+    expect(visualGraph?.querySelectorAll('[data-graph-node]')).toHaveLength(25)
     for (const technology of portfolioContent.technologies) {
       expect(screen.getAllByText(technology.label)).toHaveLength(2)
+      expect(
+        screen.getByRole('button', { name: technology.label }),
+      ).toHaveAttribute('aria-pressed', 'false')
     }
   })
 

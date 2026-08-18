@@ -78,16 +78,16 @@
 
 ## 8. Interactive graph with Motion
 
-- [ ] 8.1 Install `motion` and record the production bundle delta before implementing interaction.
-- [ ] 8.2 Isolate graph interaction in a client-leaf component while leaving labels, categories, and descriptions server-rendered.
-- [ ] 8.3 Implement equivalent hover, keyboard focus/activation, and touch selection states with restrained node scale and meaningful route emphasis.
-- [ ] 8.4 Implement a nearby textual explanation for the selected technology and relationships without noisy live-region announcements on mere hover.
-- [ ] 8.5 Add a reduced-motion mode that removes signal travel and scaling while retaining static selected and related states.
-- [ ] 8.6 Add component and Playwright tests for keyboard, pointer, touch, selection replacement/dismissal, reduced motion, and no-JavaScript fallback.
-- [ ] 8.7 Profile graph interactions for layout shift, long tasks, and unnecessary rerenders; optimize or simplify any failure.
-- [ ] 8.8 Capture and inspect default, hover, focus, touch-selected, reduced-motion, and forced-colors screenshots on mobile and desktop.
-- [ ] 8.9 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/E2E, axe, bundle check, and `npm run build`.
-- [ ] 8.10 Record exact bundle and interaction evidence and confirm the diff is limited to interactive graph work before the checkpoint commit.
+- [x] 8.1 Install `motion` and record the production bundle delta before implementing interaction.
+- [x] 8.2 Isolate graph interaction in a client-leaf component while leaving labels, categories, and descriptions server-rendered.
+- [x] 8.3 Implement equivalent hover, keyboard focus/activation, and touch selection states with restrained node scale and meaningful route emphasis.
+- [x] 8.4 Implement a nearby textual explanation for the selected technology and relationships without noisy live-region announcements on mere hover.
+- [x] 8.5 Add a reduced-motion mode that removes signal travel and scaling while retaining static selected and related states.
+- [x] 8.6 Add component and Playwright tests for keyboard, pointer, touch, selection replacement/dismissal, reduced motion, and no-JavaScript fallback.
+- [x] 8.7 Profile graph interactions for layout shift, long tasks, and unnecessary rerenders; optimize or simplify any failure.
+- [x] 8.8 Capture and inspect default, hover, focus, touch-selected, reduced-motion, and forced-colors screenshots on mobile and desktop.
+- [x] 8.9 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/E2E, axe, bundle check, and `npm run build`.
+- [x] 8.10 Record exact bundle and interaction evidence and confirm the diff is limited to interactive graph work before the checkpoint commit.
 
 ## 9. Selected-work evidence in static flow
 

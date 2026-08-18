@@ -1,6 +1,16 @@
 import AxeBuilder from '@axe-core/playwright'
+import type { Page } from '@playwright/test'
 
 import { expect, test } from './fixtures'
+
+const openInteractiveGraph = async (page: Page) => {
+  await page.goto('/')
+  await page.locator('#stack').scrollIntoViewIfNeeded()
+  await expect(page.locator('#technology-graph-canvas')).toHaveAttribute(
+    'data-graph-ready',
+    'true',
+  )
+}
 
 test('shell renders without browser or accessibility errors', async ({
   page,
@@ -77,7 +87,9 @@ test('hero content and actions are available without JavaScript', async ({
     await expect(page.getByText('INAC Sistemas')).toBeVisible()
     await expect(page.getByText('Supermercado Castanha')).toBeVisible()
     await expect(
-      page.getByText('Contratos para componentes e estados de interface'),
+      page.getByText('Contratos para componentes e estados de interface', {
+        exact: true,
+      }),
     ).toBeAttached()
   } finally {
     await context.close()
@@ -136,6 +148,150 @@ test('hero copy and actions fit representative initial viewports', async ({
       )
     }
   }
+})
+
+test('technology graph supports preview, persistent selection, replacement, and dismissal', async ({
+  page,
+  browserHealth,
+}, testInfo) => {
+  test.skip(testInfo.project.name === 'chromium-mobile')
+
+  await openInteractiveGraph(page)
+
+  const nest = page.getByRole('button', { name: 'NestJS', exact: true })
+  const prisma = page.getByRole('button', { name: 'Prisma', exact: true })
+  const explanation = page.locator('[data-graph-explanation-title]')
+  const nestPrismaRoute = page.locator('[data-graph-route="nestjs-prisma"]')
+
+  await nest.hover()
+  await expect(explanation).toHaveText('NestJS')
+  await expect(nest).toHaveAttribute('aria-pressed', 'false')
+  await expect(nest).toHaveAttribute('data-state', 'selected')
+  await expect(nestPrismaRoute).toHaveAttribute('data-state', 'related')
+
+  await prisma.focus()
+  await expect(explanation).toHaveText('Prisma')
+
+  await nest.click()
+  await expect(nest).toHaveAttribute('aria-pressed', 'true')
+  await prisma.press('Space')
+  await expect(prisma).toHaveAttribute('aria-pressed', 'true')
+  await expect(nest).toHaveAttribute('aria-pressed', 'false')
+
+  await page.keyboard.press('Escape')
+  await expect(prisma).toHaveAttribute('aria-pressed', 'false')
+  await expect(
+    page.getByRole('button', { name: 'Limpar seleção' }),
+  ).toBeHidden()
+  expect(browserHealth.errors).toEqual([])
+})
+
+test('technology graph supports touch selection on a wide touch viewport', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-mobile')
+
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await openInteractiveGraph(page)
+
+  const nest = page.getByRole('button', { name: 'NestJS', exact: true })
+  const prisma = page.getByRole('button', { name: 'Prisma', exact: true })
+
+  await nest.tap()
+  await expect(nest).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('[data-graph-explanation-title]')).toHaveText(
+    'NestJS',
+  )
+
+  await prisma.tap()
+  await expect(prisma).toHaveAttribute('aria-pressed', 'true')
+  await expect(nest).toHaveAttribute('aria-pressed', 'false')
+  await page.getByRole('button', { name: 'Limpar seleção' }).tap()
+  await expect(prisma).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('reduced motion keeps graph state changes static', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-reduced-motion')
+
+  await openInteractiveGraph(page)
+  const nest = page.getByRole('button', { name: 'NestJS', exact: true })
+  await nest.click()
+
+  await expect(nest).toHaveAttribute('data-state', 'selected')
+  await expect(
+    page.locator('[data-graph-route="nestjs-prisma"]'),
+  ).toHaveAttribute('data-state', 'related')
+  await expect
+    .poll(() => nest.evaluate((element) => getComputedStyle(element).transform))
+    .toBe('none')
+})
+
+test('graph interaction stays free of layout shifts and long tasks', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  await page.addInitScript(() => {
+    const metrics = { layoutShift: 0, longTasks: [] as number[] }
+    ;(
+      window as Window & {
+        __graphMetrics?: typeof metrics
+      }
+    ).__graphMetrics = metrics
+
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        metrics.layoutShift += (
+          entry as PerformanceEntry & { value: number }
+        ).value
+      }
+    }).observe({ type: 'layout-shift', buffered: true })
+
+    new PerformanceObserver((list) => {
+      metrics.longTasks.push(
+        ...list.getEntries().map((entry) => entry.duration),
+      )
+    }).observe({ type: 'longtask', buffered: true })
+  })
+
+  await openInteractiveGraph(page)
+  await page.evaluate(() => {
+    const metrics = (
+      window as Window & {
+        __graphMetrics?: { layoutShift: number; longTasks: number[] }
+      }
+    ).__graphMetrics
+    if (!metrics) return
+    metrics.layoutShift = 0
+    metrics.longTasks = []
+  })
+  const nest = page.getByRole('button', { name: 'NestJS', exact: true })
+  const prisma = page.getByRole('button', { name: 'Prisma', exact: true })
+  await nest.hover()
+  await prisma.focus()
+  await prisma.click()
+  await nest.click()
+  await page.keyboard.press('Escape')
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  )
+
+  const metrics = await page.evaluate(
+    () =>
+      (
+        window as Window & {
+          __graphMetrics?: { layoutShift: number; longTasks: number[] }
+        }
+      ).__graphMetrics ?? { layoutShift: -1, longTasks: [-1] },
+  )
+
+  expect(metrics.layoutShift).toBe(0)
+  expect(metrics.longTasks).toEqual([])
 })
 
 test('@visual captures the responsive shell matrix', async ({
@@ -251,6 +407,96 @@ test('@visual captures static graph and fallback states', async ({
 
   await page.emulateMedia({ forcedColors: 'active' })
   await capture('forced-colors', 1440, 900)
+
+  expect(browserHealth.errors).toEqual([])
+})
+
+test('@visual captures interactive graph states', async ({
+  page,
+  browser,
+  baseURL,
+  browserHealth,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  const graph = page.locator('[data-interactive-technology-graph]')
+  const nest = page.getByRole('button', { name: 'NestJS', exact: true })
+  const prisma = page.getByRole('button', { name: 'Prisma', exact: true })
+  const explanation = page.locator('[data-graph-explanation-title]')
+
+  await page.setViewportSize({ width: 1440, height: 1600 })
+  await openInteractiveGraph(page)
+  await graph.scrollIntoViewIfNeeded()
+  await graph.screenshot({
+    path: 'artifacts/checkpoint-08-graph-default.png',
+  })
+
+  await nest.hover()
+  await expect(explanation).toHaveText('NestJS')
+  await graph.screenshot({
+    path: 'artifacts/checkpoint-08-graph-hover.png',
+  })
+
+  await prisma.focus()
+  await expect(explanation).toHaveText('Prisma')
+  await graph.screenshot({
+    path: 'artifacts/checkpoint-08-graph-focus.png',
+  })
+
+  await prisma.click()
+  await expect(explanation).toHaveText('Prisma')
+  await graph.screenshot({
+    path: 'artifacts/checkpoint-08-graph-selected.png',
+  })
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openInteractiveGraph(page)
+  await graph.scrollIntoViewIfNeeded()
+  await nest.click()
+  await expect(explanation).toHaveText('NestJS')
+  await graph.screenshot({
+    path: 'artifacts/checkpoint-08-graph-reduced-motion.png',
+  })
+
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+  await openInteractiveGraph(page)
+  await graph.scrollIntoViewIfNeeded()
+  await nest.focus()
+  await expect(explanation).toHaveText('NestJS')
+  await graph.screenshot({
+    path: 'artifacts/checkpoint-08-graph-forced-colors.png',
+  })
+
+  await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.screenshot({
+    path: 'artifacts/checkpoint-08-graph-mobile-fallback.png',
+    fullPage: true,
+  })
+
+  const touchContext = await browser.newContext({
+    baseURL,
+    colorScheme: 'dark',
+    hasTouch: true,
+    viewport: { width: 1280, height: 1400 },
+  })
+  const touchPage = await touchContext.newPage()
+  try {
+    await openInteractiveGraph(touchPage)
+    await touchPage
+      .locator('[data-interactive-technology-graph]')
+      .scrollIntoViewIfNeeded()
+    await touchPage.getByRole('button', { name: 'NestJS', exact: true }).tap()
+    await expect(
+      touchPage.locator('[data-graph-explanation-title]'),
+    ).toHaveText('NestJS')
+    await touchPage.locator('[data-interactive-technology-graph]').screenshot({
+      path: 'artifacts/checkpoint-08-graph-touch-selected.png',
+    })
+  } finally {
+    await touchContext.close()
+  }
 
   expect(browserHealth.errors).toEqual([])
 })
