@@ -45,3 +45,6 @@ next-env.d.ts
 
 # local visual review artifacts
 /artifacts/
+
+.vercel
+.env*

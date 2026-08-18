@@ -16,9 +16,13 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://gabrielamaral.vercel.app'),
   title: 'Gabriel Amaral | Desenvolvedor Full Stack',
   description:
     'Portfólio de Gabriel Amaral, desenvolvedor Full Stack em São Paulo.',
+  alternates: {
+    canonical: '/',
+  },
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
