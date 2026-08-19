@@ -4,6 +4,7 @@ import { StaticTechnologyGraph } from '@/components/graph/static-technology-grap
 import { ExperienceSection } from '@/components/sections/experience-section'
 import { Hero } from '@/components/sections/hero'
 import { ProfessionalNarrative } from '@/components/sections/professional-narrative'
+import { SelectedWorkSection } from '@/components/sections/selected-work-section'
 import { ShellMap } from '@/components/sections/shell-map'
 import { SkipLink } from '@/components/ui/skip-link'
 
@@ -17,6 +18,7 @@ export default function Home() {
         <ProfessionalNarrative />
         <StaticTechnologyGraph />
         <ExperienceSection />
+        <SelectedWorkSection />
         <ShellMap />
       </main>
       <SiteFooter />

@@ -91,6 +91,12 @@ test('hero content and actions are available without JavaScript', async ({
         exact: true,
       }),
     ).toBeAttached()
+    await expect(
+      page.getByRole('heading', { level: 3, name: 'Atlasia' }),
+    ).toBeAttached()
+    await expect(
+      page.getByText(/Projeto fictício de portfólio\./),
+    ).toBeAttached()
   } finally {
     await context.close()
   }
@@ -292,6 +298,46 @@ test('graph interaction stays free of layout shifts and long tasks', async ({
 
   expect(metrics.layoutShift).toBe(0)
   expect(metrics.longTasks).toEqual([])
+})
+
+test('selected work exposes ordered evidence and safe public verification', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  const projects = page.locator('[data-selected-project]')
+  await expect(projects).toHaveCount(3)
+  await expect(projects.nth(0)).toHaveAttribute(
+    'data-selected-project',
+    'atlasia',
+  )
+  await expect(projects.nth(1)).toHaveAttribute(
+    'data-selected-project',
+    'nestjs-hexagonal-boilerplate',
+  )
+  await expect(projects.nth(2)).toHaveAttribute(
+    'data-selected-project',
+    'faro-energia',
+  )
+  await expect(page.getByText('4 camadas de teste')).toBeVisible()
+
+  const disclosure = page.getByText(/Projeto fictício de portfólio\./)
+  await expect(disclosure).toBeVisible()
+  const faro = page.locator('[data-selected-project="faro-energia"]')
+  await expect(faro).toHaveAttribute(
+    'aria-describedby',
+    /faro-energia-disclosure/,
+  )
+
+  const repository = page.getByRole('link', {
+    name: 'Ver repositório do Atlasia no GitHub',
+  })
+  await expect(repository).toHaveAttribute(
+    'href',
+    'https://github.com/Gaabriel22/atlasia',
+  )
+  await expect(repository).toHaveAttribute('target', '_blank')
+  await expect(repository).toHaveAttribute('rel', 'noopener noreferrer')
 })
 
 test('@visual captures the responsive shell matrix', async ({
@@ -496,6 +542,40 @@ test('@visual captures interactive graph states', async ({
     })
   } finally {
     await touchContext.close()
+  }
+
+  expect(browserHealth.errors).toEqual([])
+})
+
+test('@visual captures every selected-work module on mobile and desktop', async ({
+  page,
+  browserHealth,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  for (const viewport of [
+    { name: 'mobile', width: 390, height: 844 },
+    { name: 'desktop', width: 1440, height: 1600 },
+  ] as const) {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+    await page.addStyleTag({
+      content:
+        '.site-header { position: absolute !important; } a[href="#conteudo-principal"] { display: none !important; }',
+    })
+
+    const projects = page.locator('[data-selected-project]')
+    await expect(projects).toHaveCount(3)
+
+    for (const projectId of [
+      'atlasia',
+      'nestjs-hexagonal-boilerplate',
+      'faro-energia',
+    ]) {
+      await page.locator(`[data-selected-project="${projectId}"]`).screenshot({
+        path: `artifacts/checkpoint-09-${projectId}-${viewport.name}.png`,
+      })
+    }
   }
 
   expect(browserHealth.errors).toEqual([])

@@ -91,14 +91,14 @@
 
 ## 9. Selected-work evidence in static flow
 
-- [ ] 9.1 Implement selected-work modules from enabled typed content using problem, role, architecture, decision, stack, verified result, and public links.
-- [ ] 9.2 Create distinct image-free visual evidence for each project from truthful architecture and data relationships instead of fabricated screenshots.
-- [ ] 9.3 Keep Faro Energia's fiction disclosure visible and programmatically associated with its project content.
-- [ ] 9.4 Implement a complete vertical static layout that will remain the mobile, high-zoom, reduced-motion, and no-JavaScript fallback.
-- [ ] 9.5 Add tests for enabled/disabled projects, exact evidence, external links, fiction disclosure, semantic reading order, and empty-slot absence.
-- [ ] 9.6 Capture and inspect every selected-work module on mobile and desktop before horizontal enhancement.
-- [ ] 9.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/smoke, axe, and `npm run build`.
-- [ ] 9.8 Record checkpoint evidence and confirm the diff is limited to static selected work before the checkpoint commit.
+- [x] 9.1 Implement selected-work modules from enabled typed content using problem, role, architecture, decision, stack, verified result, and public links.
+- [x] 9.2 Create distinct image-free visual evidence for each project from truthful architecture and data relationships instead of fabricated screenshots.
+- [x] 9.3 Keep Faro Energia's fiction disclosure visible and programmatically associated with its project content.
+- [x] 9.4 Implement a complete vertical static layout that will remain the mobile, high-zoom, reduced-motion, and no-JavaScript fallback.
+- [x] 9.5 Add tests for enabled/disabled projects, exact evidence, external links, fiction disclosure, semantic reading order, and empty-slot absence.
+- [x] 9.6 Capture and inspect every selected-work module on mobile and desktop before horizontal enhancement.
+- [x] 9.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/smoke, axe, and `npm run build`.
+- [x] 9.8 Record checkpoint evidence and confirm the diff is limited to static selected work before the checkpoint commit.
 
 ## 10. Reveal motion layer
 
