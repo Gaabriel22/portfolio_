@@ -31,7 +31,10 @@ export function StaticTechnologyGraph() {
       id="stack"
       aria-labelledby="stack-title"
     >
-      <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-[clamp(2rem,8vw,9rem)] max-lg:grid-cols-1">
+      <div
+        className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-[clamp(2rem,8vw,9rem)] max-lg:grid-cols-1"
+        data-reveal="heading"
+      >
         <h2
           className="m-0 max-w-[11ch] text-[clamp(2.75rem,6vw,5.75rem)] leading-[0.94] font-medium tracking-[-0.06em]"
           id="stack-title"

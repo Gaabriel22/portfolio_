@@ -13,8 +13,9 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:accessibility": "vitest run tests/accessibility",
-    "test:e2e": "playwright test --grep-invert @visual",
-    "test:visual": "playwright test --grep @visual",
+    "test:e2e": "playwright test --grep-invert \"@visual|@profile\"",
+    "test:profile": "playwright test --project=chromium-desktop --workers=1 --grep \"@profile\" --reporter=list",
+    "test:visual": "playwright test --project=chromium-desktop --workers=3 --grep \"@visual\" --reporter=list",
     "test:lighthouse": "lhci autorun",
     "test:quality": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
   },

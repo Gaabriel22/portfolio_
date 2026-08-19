@@ -28,7 +28,10 @@ export function SelectedProject({ index, project }: SelectedProjectProps) {
       aria-describedby={describedBy}
       data-selected-project={project.id}
     >
-      <div className="grid grid-cols-[minmax(8rem,0.35fr)_minmax(0,1.65fr)] gap-[clamp(2rem,6vw,7rem)] max-md:grid-cols-1 max-md:gap-6">
+      <div
+        className="grid grid-cols-[minmax(8rem,0.35fr)_minmax(0,1.65fr)] gap-[clamp(2rem,6vw,7rem)] max-md:grid-cols-1 max-md:gap-6"
+        data-reveal="content"
+      >
         <div className="font-mono text-xs leading-6">
           <p className="text-accent m-0">0{index + 1}</p>
           <p className="text-muted mt-2 mb-0 tracking-[0.06em] uppercase">

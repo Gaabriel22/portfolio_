@@ -3,6 +3,7 @@ import { SiteHeader } from '@/components/layout/site-header'
 import { StaticTechnologyGraph } from '@/components/graph/static-technology-graph'
 import { ExperienceSection } from '@/components/sections/experience-section'
 import { Hero } from '@/components/sections/hero'
+import { RevealGate } from '@/components/motion/reveal-gate'
 import { ProfessionalNarrative } from '@/components/sections/professional-narrative'
 import { SelectedWorkSection } from '@/components/sections/selected-work-section'
 import { ShellMap } from '@/components/sections/shell-map'
@@ -21,6 +22,7 @@ export default function Home() {
         <SelectedWorkSection />
         <ShellMap />
       </main>
+      <RevealGate />
       <SiteFooter />
     </div>
   )

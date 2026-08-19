@@ -18,7 +18,7 @@ export function SelectedWorkSection({
       id="projetos"
       aria-labelledby="selected-work-title"
     >
-      <div className="mb-[clamp(5rem,12vw,10rem)]">
+      <div className="mb-[clamp(5rem,12vw,10rem)]" data-reveal="heading">
         <p className="text-accent mb-5 font-mono text-xs tracking-[0.08em] uppercase">
           Trabalho selecionado / 0{enabledProjects.length}
         </p>

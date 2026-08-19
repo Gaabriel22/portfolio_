@@ -102,14 +102,14 @@
 
 ## 10. Reveal motion layer
 
-- [ ] 10.1 Define a small shared Motion reveal vocabulary for hierarchy, sequencing, and direct feedback with transform/opacity only.
-- [ ] 10.2 Add reveals to approved key moments without animating every section or delaying critical content.
-- [ ] 10.3 Ensure reveals trigger once where repetition adds no value and remain fully disabled under reduced motion.
-- [ ] 10.4 Add tests for static initial HTML, reveal completion, reduced-motion behavior, focus stability, and cleanup.
-- [ ] 10.5 Capture and inspect entry, settled, reduced-motion, and low-height viewport states.
-- [ ] 10.6 Profile the composed page for long tasks, layout shifts, and frame drops after Motion reveals.
-- [ ] 10.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/E2E, axe, performance trace, and `npm run build`.
-- [ ] 10.8 Record exact motion evidence and confirm the diff is limited to reveal choreography before the checkpoint commit.
+- [x] 10.1 Define a small shared Motion reveal vocabulary for hierarchy, sequencing, and direct feedback with transform/opacity only.
+- [x] 10.2 Add reveals to approved key moments without animating every section or delaying critical content.
+- [x] 10.3 Ensure reveals trigger once where repetition adds no value and remain fully disabled under reduced motion.
+- [x] 10.4 Add tests for static initial HTML, reveal completion, reduced-motion behavior, focus stability, and cleanup.
+- [x] 10.5 Capture and inspect entry, settled, reduced-motion, and low-height viewport states.
+- [x] 10.6 Profile the composed page for long tasks, layout shifts, and frame drops after Motion reveals.
+- [x] 10.7 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/E2E, axe, performance trace, and `npm run build`.
+- [x] 10.8 Record exact motion evidence and confirm the diff is limited to reveal choreography before the checkpoint commit.
 
 ## 11. Bounded horizontal storytelling with GSAP
 

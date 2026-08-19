@@ -340,6 +340,165 @@ test('selected work exposes ordered evidence and safe public verification', asyn
   await expect(repository).toHaveAttribute('rel', 'noopener noreferrer')
 })
 
+test('page reveals settle once and never hide keyboard focus', async ({
+  page,
+  browserHealth,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  await page.goto('/')
+  const selectedWorkHeading = page.locator(
+    '#projetos > [data-reveal="heading"]',
+  )
+  const heroAction = page.getByRole('link', { name: 'Conhecer meu trabalho' })
+  await heroAction.focus()
+  await expect(heroAction).toBeFocused()
+  await expect(selectedWorkHeading).toHaveAttribute(
+    'data-reveal-state',
+    'queued',
+  )
+  await selectedWorkHeading.evaluate((node) => node.scrollIntoView())
+  await expect(selectedWorkHeading).toHaveAttribute(
+    'data-reveal-state',
+    'settled',
+  )
+
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await selectedWorkHeading.evaluate((node) => node.scrollIntoView())
+  await expect(selectedWorkHeading).toHaveAttribute(
+    'data-reveal-state',
+    'settled',
+  )
+
+  await expect(heroAction).toBeFocused()
+  expect(browserHealth.errors).toEqual([])
+})
+
+test('reduced motion keeps every reveal fully static', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-reduced-motion')
+
+  await page.goto('/')
+  const reveals = page.locator('[data-reveal]')
+  await expect(reveals).toHaveCount(10)
+  await expect
+    .poll(() =>
+      reveals.evaluateAll((nodes) =>
+        nodes.every(
+          (node) =>
+            (node as HTMLElement).dataset.revealState === 'settled' &&
+            getComputedStyle(node).transform === 'none' &&
+            getComputedStyle(node).opacity === '1',
+        ),
+      ),
+    )
+    .toBe(true)
+})
+
+test('@profile composed reveals avoid layout shifts, long tasks, and frame drops', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  await page.addInitScript(() => {
+    const metrics = { layoutShift: 0, longTasks: [] as number[] }
+    ;(
+      window as Window & {
+        __revealMetrics?: typeof metrics
+      }
+    ).__revealMetrics = metrics
+
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (
+          !(entry as PerformanceEntry & { hadRecentInput?: boolean })
+            .hadRecentInput
+        ) {
+          metrics.layoutShift += (
+            entry as PerformanceEntry & { value: number }
+          ).value
+        }
+      }
+    }).observe({ type: 'layout-shift', buffered: true })
+
+    new PerformanceObserver((list) => {
+      metrics.longTasks.push(
+        ...list.getEntries().map((entry) => entry.duration),
+      )
+    }).observe({ type: 'longtask', buffered: true })
+  })
+
+  await page.goto('/')
+  await expect(
+    page.locator('#projetos > [data-reveal="heading"]'),
+  ).toHaveAttribute('data-reveal-state', 'queued')
+
+  const profile = await page.evaluate(async () => {
+    const metrics = (
+      window as Window & {
+        __revealMetrics?: { layoutShift: number; longTasks: number[] }
+      }
+    ).__revealMetrics!
+    metrics.layoutShift = 0
+    metrics.longTasks = []
+
+    const sampleFrameRate = () =>
+      new Promise<number>((resolve) => {
+        const frames: number[] = []
+        const start = performance.now()
+        const step = (time: number) => {
+          frames.push(time)
+          if (time - start < 700) {
+            requestAnimationFrame(step)
+            return
+          }
+
+          const elapsed = frames.at(-1)! - frames[0]
+          resolve(((frames.length - 1) * 1000) / elapsed)
+        }
+        requestAnimationFrame(step)
+      })
+
+    const baselineRates: number[] = []
+    const frameRates: number[] = []
+    for (const kind of ['heading', 'content', 'system']) {
+      const node = [...document.querySelectorAll<HTMLElement>('[data-reveal]')]
+        .reverse()
+        .find(
+          (candidate) =>
+            candidate.dataset.reveal === kind &&
+            candidate.dataset.revealState === 'queued',
+        )
+      if (!node) continue
+
+      const top = node.getBoundingClientRect().top + scrollY
+      scrollTo(0, top - innerHeight * 0.96)
+      baselineRates.push(await sampleFrameRate())
+      scrollTo(0, top - innerHeight * 0.72)
+      frameRates.push(await sampleFrameRate())
+    }
+
+    const baselineFps =
+      baselineRates.reduce((sum, value) => sum + value, 0) /
+      baselineRates.length
+    const fps =
+      frameRates.reduce((sum, value) => sum + value, 0) / frameRates.length
+    return {
+      baselineFps,
+      fps,
+      normalizedFps: (fps / baselineFps) * 60,
+      layoutShift: metrics.layoutShift,
+      longTasks: metrics.longTasks,
+    }
+  })
+
+  process.stdout.write(`\nREVEAL_PROFILE ${JSON.stringify(profile)}\n`)
+  expect(profile.layoutShift).toBe(0)
+  expect(profile.longTasks.filter((duration) => duration > 50)).toEqual([])
+  expect(profile.normalizedFps).toBeGreaterThanOrEqual(55)
+})
+
 test('@visual captures the responsive shell matrix', async ({
   page,
   browser,
@@ -577,6 +736,47 @@ test('@visual captures every selected-work module on mobile and desktop', async 
       })
     }
   }
+
+  expect(browserHealth.errors).toEqual([])
+})
+
+test('@visual captures reveal entry, settled, reduced-motion, and low-height states', async ({
+  page,
+  browserHealth,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  const target = page.locator('#projetos > [data-reveal="heading"]')
+  await expect(target).toHaveAttribute('data-reveal-state', 'queued')
+  await target.evaluate((node) => {
+    const top = node.getBoundingClientRect().top + window.scrollY
+    window.scrollTo(0, top - window.innerHeight * 0.78)
+  })
+  await expect(target).toHaveAttribute('data-reveal-state', 'entering')
+  await page.screenshot({
+    path: 'artifacts/checkpoint-10-reveal-entry.png',
+  })
+  await expect(target).toHaveAttribute('data-reveal-state', 'settled')
+  await page.screenshot({
+    path: 'artifacts/checkpoint-10-reveal-settled.png',
+  })
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.locator('#projetos').scrollIntoViewIfNeeded()
+  await page.screenshot({
+    path: 'artifacts/checkpoint-10-reveal-reduced-motion.png',
+  })
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 1440, height: 540 })
+  await page.goto('/')
+  await page.locator('#experiencia').scrollIntoViewIfNeeded()
+  await page.screenshot({
+    path: 'artifacts/checkpoint-10-reveal-low-height.png',
+  })
 
   expect(browserHealth.errors).toEqual([])
 })

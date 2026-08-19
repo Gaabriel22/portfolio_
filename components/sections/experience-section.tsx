@@ -30,12 +30,12 @@ export function ExperienceSection() {
 
   return (
     <section
-      className="mx-auto w-full max-w-[var(--content-max)] px-[var(--space-page)] py-[var(--space-section)]"
+      className="mx-auto w-full max-w-(--content-max) px-(--space-page) py-(--space-section)"
       id="experiencia"
       aria-labelledby="experience-title"
     >
       <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-[clamp(3rem,9vw,10rem)] max-lg:grid-cols-1">
-        <div>
+        <div data-reveal="heading">
           <h2
             className="m-0 max-w-[12ch] text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.06em]"
             id="experience-title"
@@ -44,7 +44,11 @@ export function ExperienceSection() {
           </h2>
         </div>
 
-        <div className="border-border border-t">
+        <div
+          className="border-border border-t"
+          data-reveal="content"
+          data-reveal-order="1"
+        >
           {orderedExperience.map((item, index) => (
             <article
               className="border-border-subtle grid grid-cols-[minmax(8rem,0.5fr)_minmax(0,1.5fr)] gap-8 border-b py-[clamp(2rem,5vw,4rem)] max-md:grid-cols-1 max-md:gap-5"
@@ -75,7 +79,7 @@ export function ExperienceSection() {
                   {item.organization}
                   {item.contract ? ` / ${item.contract}` : ''}
                 </p>
-                <p className="mt-6 mb-0 max-w-[var(--measure)] text-lg leading-8">
+                <p className="mt-6 mb-0 max-w-(--measure) text-lg leading-8">
                   {item.summary}
                 </p>
                 <ul className="text-muted mt-7 grid list-none gap-3 p-0">
@@ -103,7 +107,10 @@ export function ExperienceSection() {
         </div>
       </div>
 
-      <div className="mt-[var(--space-section)] grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-[clamp(3rem,9vw,10rem)] max-lg:grid-cols-1">
+      <div
+        className="mt-(--space-section) grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-[clamp(3rem,9vw,10rem)] max-lg:grid-cols-1"
+        data-reveal="system"
+      >
         <h3 className="m-0 text-[clamp(1.75rem,3vw,3rem)] leading-tight font-medium tracking-[-0.04em]">
           Formação aplicada
         </h3>
