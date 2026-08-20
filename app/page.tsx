@@ -2,6 +2,7 @@ import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { StaticTechnologyGraph } from '@/components/graph/static-technology-graph'
 import { ExperienceSection } from '@/components/sections/experience-section'
+import { EngineeringSequence } from '@/components/sections/engineering-sequence'
 import { Hero } from '@/components/sections/hero'
 import { RevealGate } from '@/components/motion/reveal-gate'
 import { ProfessionalNarrative } from '@/components/sections/professional-narrative'
@@ -20,6 +21,7 @@ export default function Home() {
         <StaticTechnologyGraph />
         <ExperienceSection />
         <SelectedWorkSection />
+        <EngineeringSequence />
         <ShellMap />
       </main>
       <RevealGate />

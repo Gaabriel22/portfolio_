@@ -113,17 +113,17 @@
 
 ## 11. Bounded horizontal storytelling with GSAP
 
-- [ ] 11.1 Install `gsap` and `@gsap/react`, register ScrollTrigger once, and record the production bundle delta.
-- [ ] 11.2 Implement the desktop pinned section with native vertical input, a transform-only child track, `start: "top top"`, calculated end distance, scrubbed progress, and `ease: "none"`.
-- [ ] 11.3 Keep Motion and GSAP ownership in separate DOM subtrees and add deterministic `useGSAP` or context cleanup.
-- [ ] 11.4 Implement responsive invalidation and refresh behavior without custom smooth scrolling or continuous React scroll state.
-- [ ] 11.5 Activate immediate vertical fallback for reduced motion, narrow viewports, coarse-pointer constraints, high zoom, and no JavaScript.
-- [ ] 11.6 Ensure tab focus never lands in an off-screen panel, remains unobscured, and follows unchanged DOM order in both directions.
-- [ ] 11.7 Add Playwright tests for section entry, midpoint, exit, reverse scroll, resize, keyboard traversal, touch/mobile fallback, reduced motion, and cleanup.
-- [ ] 11.8 Capture and inspect entry, multiple midpoints, exit, reverse, focused-control, mobile, high-zoom, and reduced-motion screenshots.
-- [ ] 11.9 Profile the entire sequence on the agreed mobile emulation and require no application-authored task over 50ms, at least 55 FPS target, and zero visible CLS.
-- [ ] 11.10 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, full Playwright visual/E2E, axe, bundle check, trace check, and `npm run build`.
-- [ ] 11.11 Record exact bundle, trace, and browser evidence and confirm the diff is limited to horizontal storytelling before the checkpoint commit.
+- [x] 11.1 Install `gsap` and `@gsap/react`, register ScrollTrigger once, and record the production bundle delta.
+- [x] 11.2 Implement the desktop pinned section with native vertical input, a transform-only child track, `start: "top top"`, calculated end distance, scrubbed progress, and `ease: "none"`.
+- [x] 11.3 Keep Motion and GSAP ownership in separate DOM subtrees and add deterministic `useGSAP` or context cleanup.
+- [x] 11.4 Implement responsive invalidation and refresh behavior without custom smooth scrolling or continuous React scroll state.
+- [x] 11.5 Activate immediate vertical fallback for reduced motion, narrow viewports, coarse-pointer constraints, high zoom, and no JavaScript.
+- [x] 11.6 Ensure tab focus never lands in an off-screen panel, remains unobscured, and follows unchanged DOM order in both directions.
+- [x] 11.7 Add Playwright tests for section entry, midpoint, exit, reverse scroll, resize, keyboard traversal, touch/mobile fallback, reduced motion, and cleanup.
+- [x] 11.8 Capture and inspect entry, multiple midpoints, exit, reverse, focused-control, mobile, high-zoom, and reduced-motion screenshots.
+- [x] 11.9 Profile the entire sequence on the agreed mobile emulation and require no application-authored task over 50ms, at least 55 FPS target, and zero visible CLS.
+- [x] 11.10 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, full Playwright visual/E2E, axe, bundle check, trace check, and `npm run build`.
+- [x] 11.11 Record exact bundle, trace, and browser evidence and confirm the diff is limited to horizontal storytelling before the checkpoint commit.
 
 ## 12. Three.js decision spike
 
