@@ -127,12 +127,12 @@
 
 ## 12. Three.js decision spike
 
-- [ ] 12.1 Review the complete SVG/CSS/Motion/GSAP experience and write one concrete problem that only 3D could materially improve, or close the spike as unnecessary.
-- [ ] 12.2 If no unique information value exists, document the no-install decision and complete this checkpoint without adding Three.js.
-- [ ] 12.3 If a unique value is approved, prototype it outside the critical path with semantic, reduced-motion, no-JavaScript, bundle, transfer, long-task, and frame-rate evidence.
-- [ ] 12.4 Remove the prototype and dependency if any acceptance condition fails; do not keep an unused or merely decorative Three.js package.
-- [ ] 12.5 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, relevant spike tests, budget checks, and `npm run build` before recording the decision.
-- [ ] 12.6 Record the accepted no-3D or approved-3D outcome as an independently reviewable checkpoint before the checkpoint commit.
+- [x] 12.1 Review the complete SVG/CSS/Motion/GSAP experience and write one concrete problem that only 3D could materially improve, or close the spike as unnecessary.
+- [x] 12.2 If no unique information value exists, document the no-install decision and complete this checkpoint without adding Three.js.
+- [x] 12.3 Not applicable: no unique information value was approved, so no Three.js prototype entered the critical or deferred path.
+- [x] 12.4 Not applicable: no prototype or dependency was added, leaving no unused or decorative Three.js code to remove.
+- [x] 12.5 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, relevant spike tests, budget checks, and `npm run build` before recording the decision.
+- [x] 12.6 Record the accepted no-3D or approved-3D outcome as an independently reviewable checkpoint before the checkpoint commit.
 
 ## 13. Contact and closing composition
 
