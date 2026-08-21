@@ -3,11 +3,11 @@ import { SiteHeader } from '@/components/layout/site-header'
 import { StaticTechnologyGraph } from '@/components/graph/static-technology-graph'
 import { ExperienceSection } from '@/components/sections/experience-section'
 import { EngineeringSequence } from '@/components/sections/engineering-sequence'
+import { ContactSection } from '@/components/sections/contact-section'
 import { Hero } from '@/components/sections/hero'
 import { RevealGate } from '@/components/motion/reveal-gate'
 import { ProfessionalNarrative } from '@/components/sections/professional-narrative'
 import { SelectedWorkSection } from '@/components/sections/selected-work-section'
-import { ShellMap } from '@/components/sections/shell-map'
 import { SkipLink } from '@/components/ui/skip-link'
 
 export default function Home() {
@@ -22,7 +22,7 @@ export default function Home() {
         <ExperienceSection />
         <SelectedWorkSection />
         <EngineeringSequence />
-        <ShellMap />
+        <ContactSection />
       </main>
       <RevealGate />
       <SiteFooter />

@@ -20,7 +20,7 @@ describe('portfolio hero', () => {
     ).toHaveAttribute('href', '#projetos')
     expect(
       screen.getByRole('link', { name: 'Conversar sobre um projeto' }),
-    ).toHaveAttribute('href', 'mailto:gabrielvieira2205@gmail.com')
+    ).toHaveAttribute('href', '#contato')
   })
 
   it('keeps the visual system diagram outside the accessibility tree', () => {

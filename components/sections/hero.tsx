@@ -41,7 +41,7 @@ export function Hero() {
           </a>
           <a
             className="border-border bg-surface text-foreground hover:border-accent inline-flex min-h-12 items-center justify-center rounded-[var(--radius-control)] border px-5 font-mono text-sm font-semibold no-underline transition-[transform,border-color] duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
-            href={email.href}
+            href="#contato"
           >
             {profile.contactIntent}
           </a>

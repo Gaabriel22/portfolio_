@@ -340,6 +340,87 @@ test('selected work exposes ordered evidence and safe public verification', asyn
   await expect(repository).toHaveAttribute('rel', 'noopener noreferrer')
 })
 
+test('contact paths are safe, ordered, and submit no visitor data', async ({
+  page,
+  browserName,
+  browserHealth,
+}) => {
+  const submissions: string[] = []
+  page.on('request', (request) => {
+    if (request.method() !== 'GET') {
+      submissions.push(`${request.method()} ${request.url()}`)
+    }
+  })
+
+  await page.goto('/')
+  const contact = page.locator('#contato')
+  await contact.scrollIntoViewIfNeeded()
+
+  const email = page.getByRole('link', {
+    name: 'Enviar e-mail para Gabriel Amaral',
+  })
+  const linkedin = page.getByRole('link', {
+    name: 'Ver perfil de Gabriel Amaral no LinkedIn',
+  })
+  const github = page.getByRole('link', {
+    name: 'Ver projetos de Gabriel Amaral no GitHub',
+  })
+
+  await expect(email).toHaveAttribute(
+    'href',
+    'mailto:gabrielvieira2205@gmail.com',
+  )
+  await expect(linkedin).toHaveAttribute('target', '_blank')
+  await expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer')
+  await expect(github).toHaveAttribute('target', '_blank')
+  await expect(github).toHaveAttribute('rel', 'noopener noreferrer')
+  await expect(contact.locator('form')).toHaveCount(0)
+
+  await expect(contact.getByRole('link')).toHaveCount(3)
+  await expect(contact.getByRole('link').nth(0)).toHaveAttribute(
+    'href',
+    'mailto:gabrielvieira2205@gmail.com',
+  )
+  await expect(contact.getByRole('link').nth(1)).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/gabrielamaral22/',
+  )
+  await expect(contact.getByRole('link').nth(2)).toHaveAttribute(
+    'href',
+    'https://github.com/Gaabriel22',
+  )
+
+  await email.focus()
+  await expect(email).toBeFocused()
+  if (browserName === 'webkit') {
+    // WebKit follows Safari's default preference and skips links during Tab
+    // traversal. DOM order is asserted above; direct focus verifies operability.
+    await linkedin.focus()
+    await expect(linkedin).toBeFocused()
+    await github.focus()
+    await expect(github).toBeFocused()
+  } else {
+    await page.keyboard.press('Tab')
+    await expect(linkedin).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(github).toBeFocused()
+  }
+  expect(await page.evaluate(() => window.scrollX)).toBe(0)
+
+  const focusStyle = await github.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return {
+      outlineStyle: style.outlineStyle,
+      outlineWidth: Number.parseFloat(style.outlineWidth),
+    }
+  })
+
+  expect(focusStyle.outlineStyle).not.toBe('none')
+  expect(focusStyle.outlineWidth).toBeGreaterThanOrEqual(3)
+  expect(submissions).toEqual([])
+  expect(browserHealth.errors).toEqual([])
+})
+
 test('page reveals settle once and never hide keyboard focus', async ({
   page,
   browserHealth,
@@ -776,6 +857,51 @@ test('@visual captures reveal entry, settled, reduced-motion, and low-height sta
   await page.locator('#experiencia').scrollIntoViewIfNeeded()
   await page.screenshot({
     path: 'artifacts/checkpoint-10-reveal-low-height.png',
+  })
+
+  expect(browserHealth.errors).toEqual([])
+})
+
+test('@visual captures contact composition and focus states', async ({
+  page,
+  browserHealth,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop')
+
+  for (const viewport of [
+    { name: 'mobile', width: 390, height: 844 },
+    { name: 'desktop', width: 1440, height: 1000 },
+  ] as const) {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+    await page.addStyleTag({
+      content: '.site-header { position: absolute !important; }',
+    })
+    const contact = page.locator('#contato')
+    await contact.scrollIntoViewIfNeeded()
+    await contact.screenshot({
+      path: `artifacts/checkpoint-13-contact-${viewport.name}.png`,
+    })
+  }
+
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/')
+  await page.addStyleTag({
+    content: '.site-header { position: absolute !important; }',
+  })
+  const email = page.getByRole('link', {
+    name: 'Enviar e-mail para Gabriel Amaral',
+  })
+  const contact = page.locator('#contato')
+  await contact.scrollIntoViewIfNeeded()
+  await email.evaluate((element) => element.focus({ preventScroll: true }))
+  await contact.screenshot({
+    path: 'artifacts/checkpoint-13-contact-focus.png',
+  })
+
+  await page.emulateMedia({ forcedColors: 'active' })
+  await contact.screenshot({
+    path: 'artifacts/checkpoint-13-contact-forced-colors.png',
   })
 
   expect(browserHealth.errors).toEqual([])

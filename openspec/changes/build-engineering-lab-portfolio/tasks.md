@@ -136,13 +136,13 @@
 
 ## 13. Contact and closing composition
 
-- [ ] 13.1 Implement the closing section so visual connection routes converge into one clear contact intent without a persisted form.
-- [ ] 13.2 Add email, LinkedIn, and GitHub actions with descriptive labels, trusted URLs, and safe external-link relationships.
-- [ ] 13.3 Implement the footer without build numbers, atmospheric location/time strips, duplicate CTA intents, or decorative status indicators.
-- [ ] 13.4 Add tests for contact destinations, safe link attributes, keyboard order, visible focus, and no network submission.
-- [ ] 13.5 Capture and inspect closing composition on mobile, desktop, keyboard focus, and forced-colors modes.
-- [ ] 13.6 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/E2E, axe, and `npm run build`.
-- [ ] 13.7 Record checkpoint evidence and confirm the diff is limited to contact and footer before the checkpoint commit.
+- [x] 13.1 Implement the closing section so visual connection routes converge into one clear contact intent without a persisted form.
+- [x] 13.2 Add email, LinkedIn, and GitHub actions with descriptive labels, trusted URLs, and safe external-link relationships.
+- [x] 13.3 Implement the footer without build numbers, atmospheric location/time strips, duplicate CTA intents, or decorative status indicators.
+- [x] 13.4 Add tests for contact destinations, safe link attributes, keyboard order, visible focus, and no network submission.
+- [x] 13.5 Capture and inspect closing composition on mobile, desktop, keyboard focus, and forced-colors modes.
+- [x] 13.6 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, focused tests, Playwright visual/E2E, axe, and `npm run build`.
+- [x] 13.7 Record checkpoint evidence and confirm the diff is limited to contact and footer before the checkpoint commit.
 
 ## 14. Complete responsive and accessibility pass
 

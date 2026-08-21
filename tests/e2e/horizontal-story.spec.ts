@@ -89,12 +89,11 @@ test('horizontal story enters, advances, exits, and reverses predictably', async
     .poll(() => getTrackX(page))
     .toBeGreaterThan(-metrics.distance * 0.3)
 
-  await page
-    .getByRole('heading', { name: 'Próximo módulo' })
-    .scrollIntoViewIfNeeded()
-  await expect(
-    page.getByRole('heading', { name: 'Próximo módulo' }),
-  ).toBeVisible()
+  const contactHeading = page.getByRole('heading', {
+    name: 'Quer construir ou evoluir um produto digital?',
+  })
+  await contactHeading.scrollIntoViewIfNeeded()
+  await expect(contactHeading).toBeVisible()
   expect(browserHealth.errors).toEqual([])
 })
 
