@@ -50,7 +50,7 @@ export function StaticTechnologyGraph() {
 
       <div data-interactive-technology-graph>
         <div
-          className="border-border bg-surface relative mt-[clamp(4rem,9vw,8rem)] hidden aspect-17/12 min-h-192 overflow-hidden border lg:block"
+          className="border-border bg-surface relative mt-[clamp(4rem,9vw,8rem)] hidden aspect-17/12 overflow-hidden border lg:block"
           data-technology-graph
           id="technology-graph-canvas"
         >

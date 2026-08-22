@@ -146,16 +146,16 @@
 
 ## 14. Complete responsive and accessibility pass
 
-- [ ] 14.1 Test and fix layouts across 320px, representative phones, tablet, 1024px desktop, standard desktop, ultrawide, and 2560px widths.
-- [ ] 14.2 Test and fix 200% zoom, 400% reflow, WCAG text-spacing overrides, browser font enlargement, and page-level overflow.
-- [ ] 14.3 Test and fix keyboard-only navigation, skip link, focus order, focus visibility, focus obscuration, and keyboard traps across the full page.
+- [x] 14.1 Test and fix layouts across 320px, representative phones, tablet, 1024px desktop, standard desktop, ultrawide, and 2560px widths.
+- [x] 14.2 Test and fix 200% zoom, 400% reflow, WCAG text-spacing overrides, browser font enlargement, and page-level overflow.
+- [x] 14.3 Test and fix keyboard-only navigation, skip link, focus order, focus visibility, focus obscuration, and keyboard traps across the full page.
 - [ ] 14.4 Test and fix NVDA reading, landmark navigation, heading navigation, link purpose, graph alternatives, and dynamic-state announcements.
-- [ ] 14.5 Test and fix reduced motion, forced colors, high contrast, coarse pointer, touch targets, orientation changes, and no-JavaScript behavior.
-- [ ] 14.6 Run axe component checks and full-page axe flows with zero serious or critical violations and resolve all applicable lower-impact findings.
-- [ ] 14.7 Complete the applicable WCAG 2.2 A/AA checklist with environment, evidence, result, and limitation fields.
-- [ ] 14.8 Capture and manually inspect the full visual matrix in Chromium, Firefox, and WebKit, including critical interaction states and console/network health.
-- [ ] 14.9 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, unit/component tests, accessibility tests, full Playwright visual/E2E, and `npm run build`.
-- [ ] 14.10 Record exact accessibility and responsive evidence and confirm the diff is limited to remediation before the checkpoint commit.
+- [x] 14.5 Test and fix reduced motion, forced colors, high contrast, coarse pointer, touch targets, orientation changes, and no-JavaScript behavior.
+- [x] 14.6 Run axe component checks and full-page axe flows with zero serious or critical violations and resolve all applicable lower-impact findings.
+- [x] 14.7 Complete the applicable WCAG 2.2 A/AA checklist with environment, evidence, result, and limitation fields.
+- [x] 14.8 Capture and manually inspect the full visual matrix in Chromium, Firefox, and WebKit, including critical interaction states and console/network health.
+- [x] 14.9 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, unit/component tests, accessibility tests, full Playwright visual/E2E, and `npm run build`.
+- [x] 14.10 Record exact accessibility and responsive evidence and confirm the diff is limited to remediation before the checkpoint commit.
 
 ## 15. SEO, AI discovery, and structured data
 

@@ -38,13 +38,16 @@ export function HorizontalStoryEnhancer() {
     const trigger = movement.scrollTrigger
 
     let focusFrame = 0
+    let keyboardNavigation = false
+    let keyboardLayout = false
     const revealPanel = (index: number) => {
       if (!trigger || index < 0 || index >= panels.length) return
       const progress = index / (panels.length - 1)
       const target = trigger.start + (trigger.end - trigger.start) * progress
-      window.scrollTo({ top: target, behavior: 'instant' })
+      trigger.scroll(target)
       trigger.update()
       movement.progress(progress)
+      gsap.set(track, { x: -distance() * progress })
     }
 
     const revealFocusedPanel = (event: FocusEvent) => {
@@ -53,21 +56,35 @@ export function HorizontalStoryEnhancer() {
       )
       if (!panel) return
 
+      if (keyboardNavigation) {
+        enableKeyboardLayout()
+        return
+      }
+
       const index = panels.indexOf(panel)
       revealPanel(index)
       window.cancelAnimationFrame(focusFrame)
       focusFrame = window.requestAnimationFrame(() => revealPanel(index))
     }
 
-    const prepareKeyboardPanel = (event: KeyboardEvent) => {
+    const detectKeyboardNavigation = (event: KeyboardEvent) => {
       if (event.key !== 'Tab') return
-      const panel = (event.target as Element | null)?.closest<HTMLElement>(
-        '[data-horizontal-panel]',
-      )
-      if (!panel) return
+      keyboardNavigation = true
+      if (!(event.target as Element | null)?.closest(storySelector)) return
 
-      const index = panels.indexOf(panel) + (event.shiftKey ? -1 : 1)
-      revealPanel(index)
+      const focusable = [
+        ...document.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((element) => element.getClientRects().length > 0)
+      const currentIndex = focusable.indexOf(event.target as HTMLElement)
+      const target = focusable[currentIndex + (event.shiftKey ? -1 : 1)]
+      if (!target) return
+
+      event.preventDefault()
+      enableKeyboardLayout()
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'center', inline: 'nearest' })
     }
 
     let refreshFrame = 0
@@ -76,18 +93,30 @@ export function HorizontalStoryEnhancer() {
       refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
     }
     const resizeObserver = new ResizeObserver(refresh)
+    const enableKeyboardLayout = () => {
+      if (keyboardLayout) return
+      keyboardLayout = true
+      window.cancelAnimationFrame(focusFrame)
+      window.cancelAnimationFrame(refreshFrame)
+      resizeObserver.disconnect()
+      movement.scrollTrigger?.kill()
+      movement.kill()
+      gsap.set(track, { clearProps: 'transform,willChange' })
+      delete story.dataset.horizontalState
+    }
+
     resizeObserver.observe(stage)
     resizeObserver.observe(track)
+    document.addEventListener('keydown', detectKeyboardNavigation, true)
     story.addEventListener('focusin', revealFocusedPanel)
-    story.addEventListener('keydown', prepareKeyboardPanel)
     ScrollTrigger.refresh()
 
     return () => {
       window.cancelAnimationFrame(focusFrame)
       window.cancelAnimationFrame(refreshFrame)
       resizeObserver.disconnect()
+      document.removeEventListener('keydown', detectKeyboardNavigation, true)
       story.removeEventListener('focusin', revealFocusedPanel)
-      story.removeEventListener('keydown', prepareKeyboardPanel)
       movement.scrollTrigger?.kill()
       movement.kill()
       gsap.set(track, { clearProps: 'transform,willChange' })

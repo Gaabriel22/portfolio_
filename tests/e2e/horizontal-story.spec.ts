@@ -97,13 +97,12 @@ test('horizontal story enters, advances, exits, and reverses predictably', async
   expect(browserHealth.errors).toEqual([])
 })
 
-test('keyboard focus reveals each linked panel in unchanged DOM order', async ({
+test('keyboard focus switches to vertical flow in unchanged DOM order', async ({
   page,
   browserHealth,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium-desktop')
   await openHorizontalStory(page)
-  const metrics = await getStoryMetrics(page)
   const links = story(page).getByRole('link')
 
   await links.nth(0).focus()
@@ -113,10 +112,10 @@ test('keyboard focus reveals each linked panel in unchanged DOM order', async ({
     await page.keyboard.press('Tab')
     await expect(links.nth(index)).toBeFocused()
     await expect(links.nth(index)).toBeInViewport()
-    await expect
-      .poll(() => getTrackX(page))
-      .toBeLessThanOrEqual(-(metrics.distance * index) / 3 + 2)
+    await expect(story(page)).not.toHaveAttribute('data-horizontal-state')
   }
+
+  await expect.poll(() => getTrackX(page)).toBe(0)
 
   for (let index = 2; index >= 0; index -= 1) {
     await page.keyboard.press('Shift+Tab')
