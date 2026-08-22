@@ -2,20 +2,15 @@ import { animate } from 'motion/mini'
 
 type GraphNode = HTMLButtonElement & {
   dataset: DOMStringMap & {
-    description?: string
     graphNode?: string
-    label?: string
   }
 }
 
 type GraphRoute = SVGPathElement & {
   dataset: DOMStringMap & {
     graphRoute?: string
-    label?: string
     sourceId?: string
-    sourceLabel?: string
     targetId?: string
-    targetLabel?: string
   }
 }
 
@@ -131,10 +126,15 @@ export function enhanceTechnologyGraph() {
       }
     }
 
-    title.textContent = activeNode?.dataset.label ?? 'Explore o sistema técnico'
-    description.textContent =
-      activeNode?.dataset.description ??
-      'Passe o cursor ou use Tab para pré-visualizar. Ative um nó para manter suas relações selecionadas.'
+    const activeLabel = activeNode?.getAttribute('aria-label')
+    const activeDescription = activeId
+      ? document.getElementById(`graph-node-description-${activeId}`)
+          ?.textContent
+      : undefined
+    title.textContent = activeLabel ?? 'Explore o sistema técnico'
+    description.textContent = activeDescription?.trim()
+      ? activeDescription.trim()
+      : 'Passe o cursor ou use Tab para pré-visualizar. Ative um nó para manter suas relações selecionadas.'
     clear.hidden = !selectedId
     relationshipList.replaceChildren()
     relationshipList.classList.toggle('hidden', activeRoutes.length === 0)
@@ -142,14 +142,22 @@ export function enhanceTechnologyGraph() {
     empty.hidden = activeRoutes.length > 0
 
     for (const route of activeRoutes) {
+      const relationship = document.getElementById(
+        `graph-relationship-${route.dataset.graphRoute}`,
+      )
       const item = document.createElement('li')
       item.className = 'border-border-subtle border-b pb-3'
       const pair = document.createElement('strong')
       pair.className = 'block font-medium'
-      pair.textContent = `${route.dataset.sourceLabel} → ${route.dataset.targetLabel}`
+      pair.textContent =
+        relationship
+          ?.querySelector<HTMLElement>('[data-relationship-pair]')
+          ?.textContent?.replace(' + ', ' → ') ?? ''
       const label = document.createElement('span')
       label.className = 'text-muted mt-1 block leading-6'
-      label.textContent = route.dataset.label ?? ''
+      label.textContent =
+        relationship?.querySelector<HTMLElement>('[data-relationship-label]')
+          ?.textContent ?? ''
       item.append(pair, label)
       relationshipList.append(item)
     }
@@ -162,7 +170,7 @@ export function enhanceTechnologyGraph() {
     selectedId = nodeId
     const node = nodes.find(({ dataset }) => dataset.graphNode === nodeId)
     announcement.textContent = node
-      ? `${node.dataset.label} selecionado.`
+      ? `${node.getAttribute('aria-label')} selecionado.`
       : 'Seleção do grafo removida.'
     render()
   }

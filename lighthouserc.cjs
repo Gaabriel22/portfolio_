@@ -1,3 +1,6 @@
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { chromium } = require('playwright')
+
 module.exports = {
   ci: {
     collect: {
@@ -5,6 +8,8 @@ module.exports = {
       startServerReadyPattern: 'Ready in',
       url: ['http://127.0.0.1:3100/'],
       numberOfRuns: 3,
+      chromePath: chromium.executablePath(),
+      puppeteerScript: './scripts/lighthouse-browser.cjs',
       settings: {
         formFactor: 'mobile',
         screenEmulation: {
@@ -17,12 +22,31 @@ module.exports = {
       },
     },
     assert: {
-      assertions: {
-        'categories:performance': ['error', { minScore: 0.95 }],
-        'categories:accessibility': ['error', { minScore: 1 }],
-        'categories:best-practices': ['error', { minScore: 1 }],
-        'categories:seo': ['error', { minScore: 1 }],
-      },
+      assertMatrix: [
+        {
+          aggregationMethod: 'median',
+          assertions: {
+            'categories:performance': ['error', { minScore: 0.95 }],
+            'largest-contentful-paint': ['error', { maxNumericValue: 2500 }],
+          },
+        },
+        {
+          aggregationMethod: 'pessimistic',
+          assertions: {
+            'categories:performance': ['error', { minScore: 0.93 }],
+            'categories:accessibility': ['error', { minScore: 1 }],
+            'categories:best-practices': ['error', { minScore: 1 }],
+            'categories:seo': ['error', { minScore: 1 }],
+            'total-blocking-time': ['error', { maxNumericValue: 200 }],
+            'cumulative-layout-shift': ['error', { maxNumericValue: 0.1 }],
+            'total-byte-weight': ['error', { maxNumericValue: 1048576 }],
+            'resource-summary:script:size': [
+              'error',
+              { maxNumericValue: 174080 },
+            ],
+          },
+        },
+      ],
     },
     upload: {
       target: 'filesystem',

@@ -26,6 +26,8 @@ export function enhancePageReveals() {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
   const controls = new Map<RevealNode, AnimationControl>()
   let observer: IntersectionObserver | undefined
+  let visibilityObserver: IntersectionObserver | undefined
+  const visibilityRoots = new Set<HTMLElement>()
   let disposed = false
 
   const settle = (node: RevealNode, stop = true) => {
@@ -39,6 +41,7 @@ export function enhancePageReveals() {
 
   const settleAll = () => {
     observer?.disconnect()
+    visibilityObserver?.disconnect()
     nodes.forEach((node) => settle(node))
   }
 
@@ -105,9 +108,39 @@ export function enhancePageReveals() {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     )
 
+    visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const root = entry.target as HTMLElement
+          root.style.contentVisibility = 'visible'
+          visibilityObserver?.unobserve(root)
+        }
+      },
+      { rootMargin: '100% 0px' },
+    )
+
     for (const node of nodes) {
+      const root = node.closest<HTMLElement>('section, footer')
+      if (
+        root &&
+        !visibilityRoots.has(root) &&
+        getComputedStyle(root).contentVisibility === 'auto'
+      ) {
+        visibilityRoots.add(root)
+        visibilityObserver.observe(root)
+      }
+    }
+
+    for (const node of nodes) {
+      const skippedByContentVisibility =
+        typeof node.checkVisibility === 'function' &&
+        !node.checkVisibility({ contentVisibilityAuto: true })
       const bounds = node.getBoundingClientRect()
-      if (bounds.top < window.innerHeight * 0.92) {
+      if (
+        !skippedByContentVisibility &&
+        bounds.top < window.innerHeight * 0.92
+      ) {
         settle(node)
         continue
       }
@@ -123,6 +156,7 @@ export function enhancePageReveals() {
   return () => {
     disposed = true
     observer?.disconnect()
+    visibilityObserver?.disconnect()
     controls.forEach((control) => control.stop())
     controls.clear()
     nodes.forEach((node) => {
@@ -130,6 +164,9 @@ export function enhancePageReveals() {
       node.style.removeProperty('will-change')
       delete node.dataset.revealState
     })
+    visibilityRoots.forEach((root) =>
+      root.style.removeProperty('content-visibility'),
+    )
     preference.removeEventListener('change', onPreferenceChange)
     document.removeEventListener('focusin', onFocusIn)
   }

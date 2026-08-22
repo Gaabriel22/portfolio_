@@ -428,6 +428,10 @@ const assertAlternativeContext = async (
 }
 
 const captureFullPage = async (page: Page, name: string) => {
+  await page.addStyleTag({
+    content:
+      '[class*="content-visibility:auto"] { content-visibility: visible !important; }',
+  })
   const dimensions = await page.evaluate(() => ({
     height: document.documentElement.scrollHeight,
     width: document.documentElement.clientWidth,

@@ -8,7 +8,7 @@ const navigation = [
 
 export function SiteHeader() {
   return (
-    <header className="site-header border-border-subtle sticky top-0 z-20 flex min-h-18 items-center justify-between border-b bg-[rgb(9_11_15/0.88)] px-[var(--space-page)] backdrop-blur-2xl">
+    <header className="site-header border-border-subtle max-md:bg-canvas sticky top-0 z-20 flex min-h-18 items-center justify-between border-b bg-[rgb(9_11_15/0.88)] px-(--space-page) backdrop-blur-2xl max-md:backdrop-blur-none">
       <a
         className="border-border text-accent inline-grid min-h-11 min-w-11 place-items-center border font-mono text-[0.8125rem] font-semibold tracking-[0.08em] no-underline"
         href="#perfil"

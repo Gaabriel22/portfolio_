@@ -44,7 +44,7 @@ const engineeringSteps = [
 export function EngineeringSequence() {
   return (
     <section
-      className="group/story py-(--space-section)"
+      className="group/story py-(--space-section) [contain-intrinsic-size:auto_167rem] [content-visibility:auto] lg:[contain-intrinsic-size:auto_194rem]"
       aria-labelledby="engineering-sequence-title"
       data-horizontal-story
     >

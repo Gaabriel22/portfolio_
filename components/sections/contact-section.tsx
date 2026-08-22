@@ -26,7 +26,7 @@ export function ContactSection() {
 
   return (
     <section
-      className="border-border relative isolate overflow-hidden border-y"
+      className="border-border relative isolate overflow-hidden border-y [contain-intrinsic-size:auto_61rem] [content-visibility:auto] lg:[contain-intrinsic-size:auto_56rem]"
       id="contato"
       aria-labelledby="contact-title"
     >

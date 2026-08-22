@@ -19,6 +19,7 @@ export function HorizontalStoryEnhancer() {
 
     if (!story || !stage || !track || panels.length < 2) return
 
+    story.style.contentVisibility = 'visible'
     story.dataset.horizontalState = 'ready'
 
     const distance = () => Math.max(0, track.scrollWidth - stage.clientWidth)
@@ -102,6 +103,7 @@ export function HorizontalStoryEnhancer() {
       movement.scrollTrigger?.kill()
       movement.kill()
       gsap.set(track, { clearProps: 'transform,willChange' })
+      story.style.removeProperty('content-visibility')
       delete story.dataset.horizontalState
     }
 

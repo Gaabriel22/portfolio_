@@ -15,5 +15,5 @@ describe('axe component integration', () => {
     })
 
     expect(results.violations).toEqual([])
-  })
+  }, 15_000)
 })

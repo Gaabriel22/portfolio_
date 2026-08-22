@@ -1,18 +1,12 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, IBM_Plex_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { rootMetadata } from '@/lib/seo/metadata'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({
+const bricolage = localFont({
+  src: './fonts/bricolage-grotesque-latin-400.woff2',
   variable: '--font-bricolage',
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-})
-
-const plexMono = IBM_Plex_Mono({
-  variable: '--font-plex-mono',
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '600'],
+  weight: '400',
   display: 'swap',
 })
 
@@ -20,7 +14,7 @@ export const metadata: Metadata = rootMetadata
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pt-BR" className={`${bricolage.variable} ${plexMono.variable}`}>
+    <html lang="pt-BR" className={bricolage.variable}>
       <body>{children}</body>
     </html>
   )

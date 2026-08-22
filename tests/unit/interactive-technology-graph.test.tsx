@@ -26,19 +26,32 @@ function renderInteraction() {
       ${model.nodes
         .map(
           (node) =>
-            `<button data-graph-node="${node.id}" data-label="${node.label}" data-description="${node.description}" aria-pressed="false">${node.label}</button>`,
+            `<button data-graph-node="${node.id}" aria-label="${node.label}" aria-describedby="graph-node-description-${node.id}" aria-pressed="false">${node.label}</button>`,
         )
         .join('')}
       <svg>
         ${model.relationships
           .map(
             (relationship) =>
-              `<path data-graph-route="${relationship.id}" data-source-id="${relationship.sourceId}" data-source-label="${relationship.sourceLabel}" data-target-id="${relationship.targetId}" data-target-label="${relationship.targetLabel}" data-label="${relationship.label}" />`,
+              `<path data-graph-route="${relationship.id}" data-source-id="${relationship.sourceId}" data-target-id="${relationship.targetId}" />`,
           )
           .join('')}
       </svg>
     </div>
-    <div id="technology-graph-fallback"></div>
+    <div id="technology-graph-fallback">
+      ${model.nodes
+        .map(
+          (node) =>
+            `<span id="graph-node-description-${node.id}">${node.description}</span>`,
+        )
+        .join('')}
+      ${model.relationships
+        .map(
+          (relationship) =>
+            `<div id="graph-relationship-${relationship.id}"><strong data-relationship-pair>${relationship.sourceLabel} + ${relationship.targetLabel}</strong><span data-relationship-label>${relationship.label}</span></div>`,
+        )
+        .join('')}
+    </div>
     <div data-graph-explanation>
       <h3 data-graph-explanation-title>Explore o sistema técnico</h3>
       <p data-graph-explanation-description></p>
@@ -78,8 +91,8 @@ describe('interactive technology graph', () => {
     fireEvent.focusIn(nest)
     expect(screen.getByRole('heading', { name: 'NestJS' })).toBeInTheDocument()
     expect(
-      screen.getByText('APIs documentadas por contratos verificáveis'),
-    ).toBeInTheDocument()
+      screen.getAllByText('APIs documentadas por contratos verificáveis'),
+    ).toHaveLength(2)
 
     fireEvent.click(nest)
     fireEvent.focusOut(nest)

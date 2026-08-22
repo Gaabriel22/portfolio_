@@ -39,7 +39,6 @@ body {
   color: var(--portfolio-text);
   font-family: var(--font-display), sans-serif;
   font-kerning: normal;
-  text-rendering: optimizeLegibility;
 }
 
 body::before {
@@ -81,6 +80,12 @@ a {
   .site-header {
     background: var(--portfolio-canvas);
     backdrop-filter: none;
+  }
+}
+
+@media (width < 48rem) {
+  body::before {
+    display: none;
   }
 }
 

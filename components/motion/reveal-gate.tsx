@@ -19,26 +19,30 @@ export function RevealGate() {
     let dispose: (() => void) | undefined
 
     const load = async () => {
+      removeIntentListeners()
       const { enhancePageReveals } = await import('./page-reveal-enhancer')
       if (!cancelled) dispose = enhancePageReveals()
     }
 
-    const schedule = window.requestIdleCallback
-      ? () => {
-          const id = window.requestIdleCallback(() => void load(), {
-            timeout: 900,
-          })
-          return () => window.cancelIdleCallback(id)
-        }
-      : () => {
-          const id = window.setTimeout(() => void load(), 1)
-          return () => window.clearTimeout(id)
-        }
-    const cancelSchedule = schedule()
+    const start = () => void load()
+    const removeIntentListeners = () => {
+      window.removeEventListener('scroll', start)
+      window.removeEventListener('pointerdown', start)
+      document.removeEventListener('keydown', start)
+      document.removeEventListener('focusin', start)
+    }
+
+    window.addEventListener('scroll', start, { passive: true, once: true })
+    window.addEventListener('pointerdown', start, {
+      passive: true,
+      once: true,
+    })
+    document.addEventListener('keydown', start, { once: true })
+    document.addEventListener('focusin', start, { once: true })
 
     return () => {
       cancelled = true
-      cancelSchedule()
+      removeIntentListeners()
       dispose?.()
     }
   }, [])

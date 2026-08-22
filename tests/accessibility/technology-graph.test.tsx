@@ -11,6 +11,11 @@ describe('static technology graph', () => {
 
     expect(visualGraph).toBeInTheDocument()
     expect(visualGraph?.querySelectorAll('svg')).toHaveLength(26)
+    expect(
+      visualGraph?.querySelectorAll(
+        'use[href^="/technology-icons.svg#technology-icon-"]',
+      ),
+    ).toHaveLength(25)
     expect(visualGraph?.querySelectorAll('[data-graph-node]')).toHaveLength(25)
     for (const technology of portfolioContent.technologies) {
       expect(screen.getAllByText(technology.label)).toHaveLength(2)

@@ -14,7 +14,7 @@ export function SelectedWorkSection({
 
   return (
     <section
-      className="mx-auto w-full max-w-(--content-max) px-(--space-page) py-(--space-section)"
+      className="mx-auto w-full max-w-(--content-max) px-(--space-page) py-(--space-section) [contain-intrinsic-size:auto_495rem] [content-visibility:auto] lg:[contain-intrinsic-size:auto_380rem]"
       id="projetos"
       aria-labelledby="selected-work-title"
     >

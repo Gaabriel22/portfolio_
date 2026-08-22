@@ -185,16 +185,16 @@
 
 ## 17. Performance optimization and Lighthouse
 
-- [ ] 17.1 Record production-route baseline and final bundle composition with explicit framework/runtime accounting.
-- [ ] 17.2 Enforce the 170 KiB compressed initial JavaScript and 1.0 MiB initial transfer budgets; defer, split, subset, or remove features that exceed them.
-- [ ] 17.3 Optimize font loading, critical CSS, icons, SVG paths, client boundaries, motion imports, and below-fold execution without changing accepted visuals.
-- [ ] 17.4 Verify static generation, stable dimensions, no layout shift from fonts or diagrams, and no unnecessary client-side data fetch.
-- [ ] 17.5 Record performance traces for hero load, graph interaction, horizontal sequence, and contact navigation; eliminate application-authored long tasks over 50ms in critical flows.
-- [ ] 17.6 Run the agreed animation profile and meet the 55 FPS target or simplify the offending effect.
-- [ ] 17.7 Run Lighthouse CI three times against the production build, targeting 100 in every category and enforcing Performance median at least 95 with no run below 93 plus 100 Accessibility, Best Practices, and SEO in every run.
-- [ ] 17.8 Require LCP at most 2.5s, TBT at most 200ms, CLS at most 0.1, and INP at most 200ms when measurable; report unavailable field data honestly.
+- [x] 17.1 Record production-route baseline and final bundle composition with explicit framework/runtime accounting.
+- [x] 17.2 Enforce the 170 KiB compressed initial JavaScript and 1.0 MiB initial transfer budgets; defer, split, subset, or remove features that exceed them.
+- [x] 17.3 Optimize font loading, critical CSS, icons, SVG paths, client boundaries, motion imports, and below-fold execution without changing accepted visuals.
+- [x] 17.4 Verify static generation, stable dimensions, no layout shift from fonts or diagrams, and no unnecessary client-side data fetch.
+- [x] 17.5 Record performance traces for hero load, graph interaction, horizontal sequence, and contact navigation; eliminate application-authored long tasks over 50ms in critical flows.
+- [x] 17.6 Run the agreed animation profile and meet the 55 FPS target or simplify the offending effect.
+- [x] 17.7 Run Lighthouse CI three times against the production build, targeting 100 in every category and enforcing Performance median at least 95 with no run below 93 plus 100 Accessibility, Best Practices, and SEO in every run.
+- [x] 17.8 Require LCP at most 2.5s, TBT at most 200ms, CLS at most 0.1, and INP at most 200ms when measurable; report unavailable field data honestly.
 - [ ] 17.9 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, full tests, bundle checks, trace checks, Lighthouse CI, and `npm run build`.
-- [ ] 17.10 Record exact scores, metrics, budgets, and accepted variance and confirm the diff is limited to optimization before the checkpoint commit.
+- [x] 17.10 Record exact scores, metrics, budgets, and accepted variance and confirm the diff is limited to optimization before the checkpoint commit.
 
 ## 18. Final release validation and documentation
 

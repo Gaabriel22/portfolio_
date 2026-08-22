@@ -461,6 +461,7 @@ test('reduced motion keeps every reveal fully static', async ({
   test.skip(testInfo.project.name !== 'chromium-reduced-motion')
 
   await page.goto('/')
+  await page.getByRole('link', { name: 'Conhecer meu trabalho' }).focus()
   const reveals = page.locator('[data-reveal]')
   await expect(reveals).toHaveCount(10)
   await expect
@@ -511,6 +512,7 @@ test('@profile composed reveals avoid layout shifts, long tasks, and frame drops
   })
 
   await page.goto('/')
+  await page.getByRole('link', { name: 'Conhecer meu trabalho' }).focus()
   await expect(
     page.locator('#projetos > [data-reveal="heading"]'),
   ).toHaveAttribute('data-reveal-state', 'queued')
@@ -829,6 +831,7 @@ test('@visual captures reveal entry, settled, reduced-motion, and low-height sta
 
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
+  await page.getByRole('link', { name: 'Conhecer meu trabalho' }).focus()
   const target = page.locator('#projetos > [data-reveal="heading"]')
   await expect(target).toHaveAttribute('data-reveal-state', 'queued')
   await target.evaluate((node) => {

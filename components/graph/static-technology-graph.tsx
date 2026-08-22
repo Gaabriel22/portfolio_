@@ -1,8 +1,4 @@
 import { portfolioContent } from '@/content'
-import {
-  createTechnologyInteractionModel,
-  describeTechnologyNode,
-} from '@/lib/graph/technology-interaction'
 import { buildTechnologyGraph, graphCanvas } from '@/lib/graph/technology-graph'
 
 import { GraphInteractionGate } from './graph-interaction-gate'
@@ -23,11 +19,9 @@ export function StaticTechnologyGraph() {
     portfolioContent.technologies,
     portfolioContent.technologyRelationships,
   )
-  const interactionModel = createTechnologyInteractionModel(graph)
-
   return (
     <section
-      className="mx-auto w-full max-w-(--content-max) px-(--space-page) py-(--space-section)"
+      className="mx-auto w-full max-w-(--content-max) px-(--space-page) py-(--space-section) [contain-intrinsic-size:auto_334rem] [content-visibility:auto] lg:[contain-intrinsic-size:auto_119rem]"
       id="stack"
       aria-labelledby="stack-title"
     >
@@ -93,12 +87,9 @@ export function StaticTechnologyGraph() {
                 className="data-[state=related]:stroke-accent data-[state=dimmed]:opacity-10"
                 d={relationship.path}
                 data-graph-route={relationship.id}
-                data-label={relationship.label}
                 data-source-id={relationship.sourceId}
-                data-source-label={relationship.source.label}
                 data-state="idle"
                 data-target-id={relationship.targetId}
-                data-target-label={relationship.target.label}
                 fill="none"
                 markerEnd="url(#graph-arrow)"
                 stroke="var(--portfolio-border)"
@@ -122,9 +113,7 @@ export function StaticTechnologyGraph() {
               aria-describedby={`graph-node-description-${node.id}`}
               aria-label={node.label}
               aria-pressed="false"
-              data-description={node.description}
               data-graph-node={node.id}
-              data-label={node.label}
               data-state="idle"
               key={node.id}
               type="button"
@@ -133,12 +122,6 @@ export function StaticTechnologyGraph() {
                 <TechnologyIcon slug={node.icon} />
               </span>
               <span className="truncate text-sm font-medium">{node.label}</span>
-              <span
-                className="sr-only"
-                id={`graph-node-description-${node.id}`}
-              >
-                {describeTechnologyNode(interactionModel, node.id)}
-              </span>
             </button>
           ))}
         </div>
@@ -169,7 +152,10 @@ export function StaticTechnologyGraph() {
                     key={node.id}
                   >
                     <strong className="font-medium">{node.label}</strong>
-                    <span className="text-muted mt-1 block leading-7">
+                    <span
+                      className="text-muted mt-1 block leading-7"
+                      id={`graph-node-description-${node.id}`}
+                    >
                       {node.description}
                     </span>
                   </li>
@@ -187,12 +173,16 @@ export function StaticTechnologyGraph() {
             {graph.relationships.map((relationship) => (
               <li
                 className="border-border-subtle border-b pb-4"
+                id={`graph-relationship-${relationship.id}`}
                 key={relationship.id}
               >
-                <strong className="font-medium">
+                <strong className="font-medium" data-relationship-pair>
                   {relationship.source.label} + {relationship.target.label}
                 </strong>
-                <span className="text-muted mt-1 block leading-7">
+                <span
+                  className="text-muted mt-1 block leading-7"
+                  data-relationship-label
+                >
                   {relationship.label}
                 </span>
               </li>

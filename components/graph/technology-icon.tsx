@@ -1,63 +1,35 @@
-import type { SimpleIcon } from 'simple-icons'
-import {
-  siAngular,
-  siCss,
-  siDocker,
-  siElectron,
-  siGit,
-  siGo,
-  siHtml5,
-  siJavascript,
-  siMongodb,
-  siMysql,
-  siNestjs,
-  siNextdotjs,
-  siNodedotjs,
-  siNuxt,
-  siOpenapiinitiative,
-  siPostgresql,
-  siPrisma,
-  siPython,
-  siReact,
-  siSupabase,
-  siTailwindcss,
-  siTypescript,
-  siVite,
-  siVitest,
-  siVuedotjs,
-} from 'simple-icons'
-
-const icons: Record<string, SimpleIcon> = {
-  angular: siAngular,
-  css: siCss,
-  docker: siDocker,
-  electron: siElectron,
-  git: siGit,
-  go: siGo,
-  html5: siHtml5,
-  javascript: siJavascript,
-  mongodb: siMongodb,
-  mysql: siMysql,
-  nestjs: siNestjs,
-  nextdotjs: siNextdotjs,
-  nodedotjs: siNodedotjs,
-  nuxt: siNuxt,
-  openapiinitiative: siOpenapiinitiative,
-  postgresql: siPostgresql,
-  prisma: siPrisma,
-  python: siPython,
-  react: siReact,
-  supabase: siSupabase,
-  tailwindcss: siTailwindcss,
-  typescript: siTypescript,
-  vite: siVite,
-  vitest: siVitest,
-  vuedotjs: siVuedotjs,
-}
+const approvedIcons = new Set([
+  'angular',
+  'css',
+  'docker',
+  'electron',
+  'git',
+  'go',
+  'html5',
+  'javascript',
+  'mongodb',
+  'mysql',
+  'nestjs',
+  'nextdotjs',
+  'nodedotjs',
+  'nuxt',
+  'openapiinitiative',
+  'postgresql',
+  'prisma',
+  'python',
+  'react',
+  'supabase',
+  'tailwindcss',
+  'typescript',
+  'vite',
+  'vitest',
+  'vuedotjs',
+])
 
 export function TechnologyIcon({ slug }: { slug: string }) {
-  const icon = icons[slug]
-  if (!icon) throw new Error(`Missing approved icon for ${slug}`)
+  if (!approvedIcons.has(slug)) {
+    throw new Error(`Missing approved icon for ${slug}`)
+  }
 
   return (
     <svg
@@ -67,7 +39,7 @@ export function TechnologyIcon({ slug }: { slug: string }) {
       focusable="false"
       aria-hidden="true"
     >
-      <path d={icon.path} fill="currentColor" />
+      <use href={`/technology-icons.svg#technology-icon-${slug}`} />
     </svg>
   )
 }

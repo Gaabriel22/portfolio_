@@ -14,11 +14,11 @@ export function Hero() {
 
   return (
     <section
-      className="mx-auto grid min-h-[calc(100dvh-4.5rem)] w-full max-w-[var(--content-max)] grid-cols-[minmax(0,1.2fr)_minmax(22rem,0.8fr)] items-center gap-[clamp(3rem,8vw,9rem)] px-[var(--space-page)] py-[clamp(4rem,10vh,8rem)] max-lg:grid-cols-1 max-lg:items-start"
+      className="mx-auto grid min-h-[calc(100dvh-4.5rem)] w-full max-w-(--content-max) grid-cols-[minmax(0,1.2fr)_minmax(22rem,0.8fr)] items-center gap-[clamp(3rem,8vw,9rem)] px-(--space-page) py-[clamp(4rem,10vh,8rem)] max-lg:grid-cols-1 max-lg:items-start"
       id="perfil"
       aria-labelledby="hero-title"
     >
-      <div className="max-w-[66rem]">
+      <div className="max-w-264">
         <p className="text-accent mb-6 font-mono text-[clamp(0.75rem,1vw,0.875rem)] leading-6 font-semibold tracking-[0.12em] uppercase">
           {profile.role}
         </p>
@@ -34,13 +34,13 @@ export function Hero() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a
-            className="bg-accent-solid text-foreground inline-flex min-h-12 items-center justify-center rounded-[var(--radius-control)] px-5 font-mono text-sm font-semibold no-underline transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
+            className="bg-accent-solid text-foreground inline-flex min-h-12 items-center justify-center rounded-(--radius-control) px-5 font-mono text-sm font-semibold no-underline transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
             href="#projetos"
           >
             {profile.workIntent}
           </a>
           <a
-            className="border-border bg-surface text-foreground hover:border-accent inline-flex min-h-12 items-center justify-center rounded-[var(--radius-control)] border px-5 font-mono text-sm font-semibold no-underline transition-[transform,border-color] duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
+            className="border-border bg-surface text-foreground hover:border-accent inline-flex min-h-12 items-center justify-center rounded-(--radius-control) border px-5 font-mono text-sm font-semibold no-underline transition-[transform,border-color] duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
             href="#contato"
           >
             {profile.contactIntent}
@@ -49,7 +49,7 @@ export function Hero() {
       </div>
 
       <div
-        className="border-border relative aspect-[4/5] w-full max-w-[28rem] justify-self-end border bg-[linear-gradient(145deg,rgb(112_160_255/0.08),transparent_48%)] max-lg:mt-2 max-lg:w-[min(82vw,28rem)] max-lg:justify-self-end"
+        className="border-border relative aspect-4/5 w-full max-w-md justify-self-end border bg-[linear-gradient(145deg,rgb(112_160_255/0.08),transparent_48%)] [contain-intrinsic-size:auto_35rem] [content-visibility:auto] max-lg:mt-2 max-lg:w-[min(82vw,28rem)] max-lg:justify-self-end"
         data-engineering-instrument
         aria-hidden="true"
       >
@@ -63,7 +63,7 @@ export function Hero() {
           {stages.map(([index, title, verb], stageIndex) => (
             <li
               className={`border-border bg-canvas relative grid min-h-20 grid-cols-[2.5rem_1fr] items-center border px-3 ${
-                stageIndex === 1 ? 'translate-x-[10%]' : '-translate-x-[6%]'
+                stageIndex === 1 ? 'translate-x-[10%]' : 'translate-x-[-6%]'
               }`}
               key={index}
             >

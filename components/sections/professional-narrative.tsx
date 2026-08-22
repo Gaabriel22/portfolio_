@@ -11,7 +11,7 @@ export function ProfessionalNarrative() {
 
   return (
     <section
-      className="mx-auto grid w-full max-w-[var(--content-max)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-[clamp(3rem,9vw,10rem)] px-[var(--space-page)] py-[var(--space-section)] max-lg:grid-cols-1"
+      className="mx-auto grid w-full max-w-(--content-max) grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-[clamp(3rem,9vw,10rem)] px-(--space-page) py-(--space-section) [contain-intrinsic-size:auto_62rem] [content-visibility:auto] max-lg:grid-cols-1 lg:[contain-intrinsic-size:auto_51rem]"
       aria-labelledby="narrative-title"
     >
       <div data-reveal="heading">
@@ -29,7 +29,7 @@ export function ProfessionalNarrative() {
       <div className="self-end" data-reveal="content" data-reveal-order="1">
         <div className="text-muted space-y-5 text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-[1.7]">
           {profile.summary.map((paragraph) => (
-            <p className="m-0 max-w-[var(--measure)]" key={paragraph}>
+            <p className="m-0 max-w-(--measure)" key={paragraph}>
               {paragraph}
             </p>
           ))}

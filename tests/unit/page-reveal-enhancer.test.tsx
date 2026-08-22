@@ -28,14 +28,16 @@ vi.mock('motion/mini', () => ({ animate }))
 
 type ObserverCallback = ConstructorParameters<typeof IntersectionObserver>[0]
 
-let observerCallback: ObserverCallback
+let revealObserverCallback: ObserverCallback
 const observe = vi.fn()
 const unobserve = vi.fn()
 const disconnect = vi.fn()
 
 class TestIntersectionObserver {
-  constructor(callback: ObserverCallback) {
-    observerCallback = callback
+  constructor(callback: ObserverCallback, options?: IntersectionObserverInit) {
+    if (options?.rootMargin === '0px 0px -8% 0px') {
+      revealObserverCallback = callback
+    }
   }
 
   observe = observe
@@ -113,7 +115,7 @@ describe('page reveal enhancer', () => {
     expect(node).toHaveAttribute('data-reveal-state', 'queued')
     expect(node.style.transform).toBe('translateY(1rem)')
 
-    observerCallback(
+    revealObserverCallback(
       [
         {
           isIntersecting: true,
@@ -130,7 +132,7 @@ describe('page reveal enhancer', () => {
     expect(node).toHaveAttribute('data-reveal-state', 'settled')
     expect(node.style.transform).toBe('')
 
-    observerCallback(
+    revealObserverCallback(
       [
         {
           isIntersecting: true,
