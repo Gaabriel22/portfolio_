@@ -166,9 +166,9 @@
 - [x] 15.5 Implement safe JSON-LD serialization that escapes `<` and excludes private, unknown, disabled, or unsupported properties.
 - [x] 15.6 Add automated tests for metadata, canonical origin, social image, robots, sitemap, crawler access, JSON-LD IDs, schema-content parity, and disabled projects.
 - [ ] 15.7 Validate the rendered production JSON-LD with Schema.org Validator and Google's Rich Results Test, recording errors, warnings, and supported-feature scope.
-- [ ] 15.8 Run a production crawl/link check and Lighthouse SEO, requiring zero broken public links, no temporary metadata, and SEO 100.
+- [x] 15.8 Run a production crawl/link check and Lighthouse SEO, requiring zero broken public links, no temporary metadata, and SEO 100.
 - [x] 15.9 Document that Google needs no special AI schema and ignores `llms.txt`, and do not add speculative GEO artifacts without an approved consumer.
-- [ ] 15.10 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, SEO/schema tests, Playwright crawler/no-JavaScript checks, Lighthouse SEO, and `npm run build`.
+- [x] 15.10 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, SEO/schema tests, Playwright crawler/no-JavaScript checks, Lighthouse SEO, and `npm run build`.
 - [x] 15.11 Record exact SEO, AI-discovery, and schema evidence and confirm the diff is limited to discoverability before the checkpoint commit.
 
 ## 16. Security hardening

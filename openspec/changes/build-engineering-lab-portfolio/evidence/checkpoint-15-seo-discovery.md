@@ -40,23 +40,27 @@ Referências oficiais consultadas:
 | `npm run build`          | passou; `/`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/icon` e `/apple-icon` prerenderizados estaticamente |
 | Inspeção do card social  | aprovada em 1200 × 630                                                                                                |
 | Lighthouse SEO           | 100 / 100 / 100 em três relatórios JSON independentes                                                                 |
+| Playwright em produção   | 3/3: crawler sem JavaScript, rotas de descoberta/imagens e JSON-LD server-rendered                                    |
+| Lighthouse SEO produção  | 100 em `https://gabrielamaral.vercel.app/`; crawlability, canonical e robots aprovados                                |
+| Schema.org produção      | 0 erros e 0 avisos no Markup Validator por URL                                                                        |
 
 O teste automatizado cobre origem canônica, metadata social, rotas de descoberta, acesso sem JavaScript com user-agent `OAI-SearchBot`, imagens permanentes, IDs e relações do JSON-LD, paridade com projetos visíveis, exclusão de projeto desabilitado e escape de conteúdo semelhante a markup.
 
 ## Links públicos
 
-- GitHub do perfil e três repositórios: HTTP 200.
-- Atlasia: HTTP 200 após redirecionamento para `/pt-BR`.
-- LinkedIn: HTTP 999 para o cliente automatizado, bloqueio anti-bot conhecido do serviço; o destino e o host permanecem aprovados pela validação tipada, mas uma visita manual ainda é necessária para classificá-lo como verificado em produção.
+- GitHub do perfil e três repositórios: abertos com sucesso no navegador de produção.
+- Atlasia: aberta com sucesso após redirecionamento para `/pt-BR`.
+- LinkedIn: o navegador automatizado recebeu o bloqueio anti-bot do serviço, mas o destino público foi confirmado pelo índice de busca como o perfil correto de Gabriel Amaral. Não foi encontrado link público quebrado.
+- Âncoras internas, `mailto:`, canonical, `robots.txt`, `sitemap.xml`, Open Graph, favicon e Apple icon foram conferidos sobre a origem canônica implantada, sem metadata temporária ou referência a localhost.
 
 ## Limitações honestas e gates pendentes
 
-- O Schema.org Validator não oferece API pública suportada e sua equipe orienta a não automatizar o serviço. A interface abriu, mas não foi forçada nem raspada. O envio manual do HTML de produção permanece pendente.
-- O Google Rich Results Test deve ser executado manualmente sobre a URL já implantada. `ProfilePage` pode ser reconhecido como tipo suportado, mas nenhum rich result é prometido.
+- O Schema.org Markup Validator processou a URL de produção pela interface oficial e retornou 0 erros e 0 avisos para o grafo publicado.
+- O Google Rich Results Test foi tentado pela URL e pela interface oficial, mas retornou "Ocorreu um erro" e bloqueou a interação automatizada. A tarefa 15.7 permanece aberta até uma execução manual bem-sucedida. `ProfilePage` está no escopo suportado pelo Google, mas nenhum rich result é prometido.
 - O gate revelou que `preset: "perf"` excluía Accessibility, Best Practices e SEO enquanto o LHCI tentava exigir notas para essas categorias. O preset foi removido. O orquestrador LHCI ainda encontra um `EPERM` do `chrome-launcher` ao apagar o perfil temporário no Windows, depois que a auditoria termina. Para não perder evidência, três execuções diretas gravaram relatórios JSON íntegros e confirmaram SEO 100 em todas elas; crawlability, canonical e robots passaram em 3/3.
 - As três execuções completas usadas como diagnóstico registraram Performance 88, 86 e 85. Esses números não atendem ainda ao orçamento final e serão tratados no checkpoint 17; não afetam a conclusão específica de SEO 100 deste checkpoint.
-- A validação integral de produção deve ocorrer depois que esta alteração for commitada e implantada. Até lá, as tarefas 15.7, 15.8 e 15.10 permanecem abertas.
+- A validação de produção foi executada depois do deploy do commit `be8dc88`. As tarefas 15.8 e 15.10 estão concluídas; somente 15.7 permanece aberta por causa do erro operacional do Google Rich Results Test.
 
 ## Limite do diff
 
-O diff contém somente configuração e renderização de SEO/schema, correção do gate Lighthouse, rotas de descoberta, imagens de identidade, âncoras de projetos, testes e esta evidência. `docs/` continua privado e não rastreado.
+O commit de implementação contém somente configuração e renderização de SEO/schema, correção do gate Lighthouse, rotas de descoberta, imagens de identidade, âncoras de projetos, testes e evidência. Este complemento altera apenas o checklist e a evidência de produção. `docs/` continua privado e não rastreado.
