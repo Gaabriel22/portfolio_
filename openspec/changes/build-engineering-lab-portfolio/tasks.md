@@ -193,17 +193,17 @@
 - [x] 17.6 Run the agreed animation profile and meet the 55 FPS target or simplify the offending effect.
 - [x] 17.7 Run Lighthouse CI three times against the production build, targeting 100 in every category and enforcing Performance median at least 95 with no run below 93 plus 100 Accessibility, Best Practices, and SEO in every run.
 - [x] 17.8 Require LCP at most 2.5s, TBT at most 200ms, CLS at most 0.1, and INP at most 200ms when measurable; report unavailable field data honestly.
-- [ ] 17.9 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, full tests, bundle checks, trace checks, Lighthouse CI, and `npm run build`.
+- [x] 17.9 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, full tests, bundle checks, trace checks, Lighthouse CI, and `npm run build`.
 - [x] 17.10 Record exact scores, metrics, budgets, and accepted variance and confirm the diff is limited to optimization before the checkpoint commit.
 
 ## 18. Final release validation and documentation
 
-- [ ] 18.1 Run a clean `npm ci`, wait for completion, and require `npm ls --depth=0` to confirm install integrity before release gates.
-- [ ] 18.2 Run the aggregate quality suite covering format, lint, typecheck, unit/component, axe, Chromium, Firefox, WebKit, visual, no-JavaScript, preference, security, bundle, production build, and Lighthouse checks.
-- [ ] 18.3 Manually inspect final Playwright screenshots for every agreed viewport and critical state, and resolve every clipping, overlap, hierarchy, contrast, generic-pattern, or motion issue.
-- [ ] 18.4 Verify zero unexpected console, hydration, page, network, CSP, mixed-content, or failed-resource error across the final browser matrix.
-- [ ] 18.5 Deploy a Vercel preview and validate the canonical-origin behavior, HTTPS, headers, crawling, social card, JSON-LD, responsive visuals, and Lighthouse against the deployed environment.
-- [ ] 18.6 Write the README only after implementation gates pass, documenting factual scope, architecture, animation rationale, accessibility, SEO/AI/GEO position, schema, security, performance budgets, commands, and exact validation results.
-- [ ] 18.7 Keep implementation and final documentation in separate commit-ready checkpoints and exclude private context, temporary references, generated review images, and test artifacts from tracked output.
-- [ ] 18.8 Run `openspec.cmd validate build-engineering-lab-portfolio --strict` and confirm every completed task matches actual evidence before release acceptance.
-- [ ] 18.9 Present final status with exact pass counts, Lighthouse runs, Core Web Vitals, accessibility manual coverage, dependency-audit split, known limitations, and deployment URL without overstating any result.
+- [x] 18.1 Run a clean `npm ci`, wait for completion, and require `npm ls --depth=0` to confirm install integrity before release gates.
+- [x] 18.2 Run the aggregate quality suite covering format, lint, typecheck, unit/component, axe, Chromium, Firefox, WebKit, visual, no-JavaScript, preference, security, bundle, production build, and Lighthouse checks.
+- [x] 18.3 Manually inspect final Playwright screenshots for every agreed viewport and critical state, and resolve every clipping, overlap, hierarchy, contrast, generic-pattern, or motion issue.
+- [x] 18.4 Verify zero unexpected console, hydration, page, network, CSP, mixed-content, or failed-resource error across the final browser matrix.
+- [x] 18.5 Deploy a Vercel preview and validate the canonical-origin behavior, HTTPS, headers, crawling, social card, JSON-LD, responsive visuals, and Lighthouse against the deployed environment.
+- [x] 18.6 Write the README only after implementation gates pass, documenting factual scope, architecture, animation rationale, accessibility, SEO/AI/GEO position, schema, security, performance budgets, commands, and exact validation results.
+- [x] 18.7 Keep implementation and final documentation in separate commit-ready checkpoints and exclude private context, temporary references, generated review images, and test artifacts from tracked output.
+- [x] 18.8 Run `openspec.cmd validate build-engineering-lab-portfolio --strict` and confirm every completed task matches actual evidence before release acceptance.
+- [x] 18.9 Present final status with exact pass counts, Lighthouse runs, Core Web Vitals, accessibility manual coverage, dependency-audit split, known limitations, and deployment URL without overstating any result.

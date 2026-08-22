@@ -14,7 +14,9 @@ describe('portfolio contact section', () => {
       }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('link', { name: 'Enviar e-mail para Gabriel Amaral' }),
+      screen.getByRole('link', {
+        name: /E-mail gabrielvieira2205@gmail\.com/i,
+      }),
     ).toHaveAttribute('href', 'mailto:gabrielvieira2205@gmail.com')
     expect(container.querySelector('form')).not.toBeInTheDocument()
   })

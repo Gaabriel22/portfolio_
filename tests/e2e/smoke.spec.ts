@@ -357,7 +357,7 @@ test('contact paths are safe, ordered, and submit no visitor data', async ({
   await contact.scrollIntoViewIfNeeded()
 
   const email = page.getByRole('link', {
-    name: 'Enviar e-mail para Gabriel Amaral',
+    name: /E-mail gabrielvieira2205@gmail\.com/i,
   })
   const linkedin = page.getByRole('link', {
     name: 'Ver perfil de Gabriel Amaral no LinkedIn',
@@ -893,7 +893,7 @@ test('@visual captures contact composition and focus states', async ({
     content: '.site-header { position: absolute !important; }',
   })
   const email = page.getByRole('link', {
-    name: 'Enviar e-mail para Gabriel Amaral',
+    name: /E-mail gabrielvieira2205@gmail\.com/i,
   })
   const contact = page.locator('#contato')
   await contact.scrollIntoViewIfNeeded()

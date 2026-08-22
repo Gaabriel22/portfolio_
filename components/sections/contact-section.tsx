@@ -76,12 +76,11 @@ export function ContactSection() {
             <a
               className="border-border hover:bg-surface-raised group grid min-h-36 grid-cols-[1fr_auto] items-end gap-6 border border-r-0 p-[clamp(1.25rem,3vw,2rem)] no-underline transition-[background-color,transform] duration-(--duration-fast) hover:-translate-y-0.5 active:translate-y-0 max-sm:min-h-32"
               href={email.href}
-              aria-label={email.label}
             >
               <span className="min-w-0">
                 <span className="text-accent block font-mono text-xs tracking-[0.06em] uppercase">
                   {visibleLinkLabels.email}
-                </span>
+                </span>{' '}
                 <span className="mt-4 block text-[clamp(1.15rem,2.2vw,2rem)] leading-tight font-medium tracking-tight wrap-anywhere">
                   {emailAddress}
                 </span>

@@ -128,7 +128,9 @@ test('zoom, reflow, text spacing, and font enlargement keep content usable', asy
     await assertNoPageOverflow(page)
     await assertCoreSections(page)
     await expect(
-      page.getByRole('link', { name: 'Enviar e-mail para Gabriel Amaral' }),
+      page.getByRole('link', {
+        name: /E-mail gabrielvieira2205@gmail\.com/i,
+      }),
     ).toBeAttached()
     await expect(page.locator('[data-horizontal-story]')).not.toHaveAttribute(
       'data-horizontal-state',
