@@ -87,7 +87,7 @@ describe('selected work', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'Sistemas explicados por dentro.',
+        name: 'Projetos com decisões verificáveis.',
       }),
     ).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3)

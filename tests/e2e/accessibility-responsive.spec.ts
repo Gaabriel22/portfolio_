@@ -55,11 +55,11 @@ const assertNoPageOverflow = async (page: Page) => {
 const assertCoreSections = async (page: Page) => {
   for (const name of [
     'Gabriel Amaral',
-    'Stack como sistema, não inventário.',
-    'Engenharia construída em contexto real.',
-    'Sistemas explicados por dentro.',
-    'Decisões que deixam rastro.',
-    'Quer construir ou evoluir um produto digital?',
+    'Uma stack, do componente ao banco.',
+    'SaaS, automações e suporte técnico.',
+    'Projetos com decisões verificáveis.',
+    'Dados, arquitetura, testes e integração.',
+    'Precisa de uma aplicação, integração ou automação?',
   ]) {
     await expect(page.getByRole('heading', { name })).toBeAttached()
   }

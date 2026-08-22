@@ -131,7 +131,7 @@ export function enhanceTechnologyGraph() {
       ? document.getElementById(`graph-node-description-${activeId}`)
           ?.textContent
       : undefined
-    title.textContent = activeLabel ?? 'Explore o sistema técnico'
+    title.textContent = activeLabel ?? 'Selecione uma tecnologia'
     description.textContent = activeDescription?.trim()
       ? activeDescription.trim()
       : 'Passe o cursor ou use Tab para pré-visualizar. Ative um nó para manter suas relações selecionadas.'

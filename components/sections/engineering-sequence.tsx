@@ -1,43 +1,43 @@
 const engineeringSteps = [
   {
     index: '01',
-    eyebrow: 'Entrada',
-    title: 'Problema e contexto.',
+    eyebrow: 'Dados',
+    title: '250 países antes da interface.',
     description:
-      'Antes de escolher tecnologia, delimito o fluxo, os dados, as restrições e o que precisa ser verdade para a solução funcionar.',
-    details: ['fluxo', 'dados', 'restrições'],
-    href: '#perfil',
-    linkLabel: 'Ler meu perfil profissional',
+      'No Atlasia, o conjunto geográfico é versionado localmente antes de alimentar busca, filtros e rotas em português e inglês.',
+    details: ['dataset local', 'busca e filtros', 'duas línguas'],
+    href: '#atlasia',
+    linkLabel: 'Ver arquitetura do Atlasia',
   },
   {
     index: '02',
-    eyebrow: 'Estrutura',
-    title: 'Fronteiras executáveis.',
+    eyebrow: 'Arquitetura',
+    title: 'Dependências que falham no teste.',
     description:
-      'Componentes, APIs e integrações recebem contratos claros. Quando a arquitetura importa, suas regras também viram testes.',
-    details: ['interface', 'serviços', 'integrações'],
-    href: '#stack',
-    linkLabel: 'Examinar as relações da stack',
+      'No boilerplate NestJS, testes verificam os limites entre entrada, aplicação, domínio e persistência para impedir acoplamentos indevidos.',
+    details: ['Fastify', 'NestJS', 'Prisma'],
+    href: '#nestjs-hexagonal-boilerplate',
+    linkLabel: 'Ver fundação de backend',
   },
   {
     index: '03',
-    eyebrow: 'Verificação',
-    title: 'Evidência antes da promessa.',
+    eyebrow: 'Qualidade',
+    title: 'Três navegadores, uma entrega.',
     description:
-      'Playwright, axe-core e Lighthouse verificam comportamento, acessibilidade e desempenho com resultados que podem ser inspecionados.',
-    details: ['comportamento', 'acessibilidade', 'desempenho'],
+      'Vitest cobre regras e componentes; Playwright percorre Chromium, Firefox e WebKit; axe-core e Lighthouse verificam acessibilidade e desempenho.',
+    details: ['Vitest', 'Playwright', 'Lighthouse'],
     href: '#projetos',
-    linkLabel: 'Ver evidências dos projetos',
+    linkLabel: 'Comparar resultados dos projetos',
   },
   {
     index: '04',
-    eyebrow: 'Continuidade',
-    title: 'Evolução sem adivinhação.',
+    eyebrow: 'Integração',
+    title: 'Contratos visíveis entre serviços.',
     description:
-      'Decisões e limites permanecem legíveis para que o produto possa mudar sem transformar manutenção em recomeço.',
-    details: ['clareza', 'qualidade', 'evolução'],
+      'OpenAPI descreve interfaces HTTP, Prisma tipa o acesso aos dados e Docker reproduz a infraestrutura usada no desenvolvimento.',
+    details: ['OpenAPI', 'Prisma', 'Docker'],
     href: '#contato',
-    linkLabel: 'Ir para as formas de contato',
+    linkLabel: 'Conversar sobre uma integração',
   },
 ] as const
 
@@ -50,13 +50,13 @@ export function EngineeringSequence() {
     >
       <div className="mx-auto w-full max-w-(--content-max) px-(--space-page)">
         <p className="text-accent mb-5 font-mono text-xs tracking-[0.08em] uppercase">
-          Fluxo de engenharia / 04 etapas
+          Decisões em uso / 04 exemplos
         </p>
         <h2
           className="m-0 max-w-[10ch] text-[clamp(2.75rem,7vw,7rem)] leading-[0.9] font-medium tracking-[-0.07em]"
           id="engineering-sequence-title"
         >
-          Decisões que deixam rastro.
+          Dados, arquitetura, testes e integração.
         </h2>
       </div>
 

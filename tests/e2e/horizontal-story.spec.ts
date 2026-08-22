@@ -90,7 +90,7 @@ test('horizontal story enters, advances, exits, and reverses predictably', async
     .toBeGreaterThan(-metrics.distance * 0.3)
 
   const contactHeading = page.getByRole('heading', {
-    name: 'Quer construir ou evoluir um produto digital?',
+    name: 'Precisa de uma aplicação, integração ou automação?',
   })
   await contactHeading.scrollIntoViewIfNeeded()
   await expect(contactHeading).toBeVisible()

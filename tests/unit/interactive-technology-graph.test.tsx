@@ -53,7 +53,7 @@ function renderInteraction() {
         .join('')}
     </div>
     <div data-graph-explanation>
-      <h3 data-graph-explanation-title>Explore o sistema técnico</h3>
+      <h3 data-graph-explanation-title>Selecione uma tecnologia</h3>
       <p data-graph-explanation-description></p>
       <button data-graph-clear hidden>Limpar seleção</button>
       <ul data-graph-explanation-relationships></ul>
@@ -107,7 +107,7 @@ describe('interactive technology graph', () => {
 
     fireEvent.keyDown(prisma, { key: 'Escape' })
     expect(prisma).toHaveAttribute('aria-pressed', 'false')
-    expect(screen.getByText('Explore o sistema técnico')).toBeInTheDocument()
+    expect(screen.getByText('Selecione uma tecnologia')).toBeInTheDocument()
     dispose()
   })
 

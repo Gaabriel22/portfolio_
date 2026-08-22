@@ -1,9 +1,9 @@
 import { portfolioContent } from '@/content'
 
 const stages = [
-  ['01', 'Problema', 'entender'],
-  ['02', 'Arquitetura', 'conectar'],
-  ['03', 'Produto', 'entregar'],
+  ['01', 'Contexto', 'mapear'],
+  ['02', 'Sistema', 'implementar'],
+  ['03', 'Qualidade', 'verificar'],
 ] as const
 
 export function Hero() {
@@ -54,7 +54,7 @@ export function Hero() {
         aria-hidden="true"
       >
         <div className="border-border-subtle text-muted absolute inset-x-0 top-0 flex items-center justify-between border-b px-4 py-3 font-mono text-[0.6875rem] tracking-[0.08em] uppercase">
-          <span>product.system</span>
+          <span>fullstack.delivery</span>
           <span>01 / 03</span>
         </div>
 
@@ -80,7 +80,7 @@ export function Hero() {
         </ol>
 
         <p className="text-muted absolute right-4 bottom-3 m-0 font-mono text-[0.6875rem] tracking-[0.08em] uppercase">
-          clareza / confiança
+          web / api / automação
         </p>
       </div>
     </section>

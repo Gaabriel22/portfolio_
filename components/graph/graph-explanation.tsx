@@ -12,7 +12,7 @@ export function GraphExplanation() {
           className="mt-3 mb-0 text-2xl font-medium"
           data-graph-explanation-title
         >
-          Explore o sistema técnico
+          Selecione uma tecnologia
         </h3>
         <p
           className="text-muted mt-3 mb-0 max-w-[52ch] leading-7"
@@ -43,7 +43,7 @@ export function GraphExplanation() {
           className="text-muted mt-3 mb-0 leading-7"
           data-graph-explanation-empty
         >
-          Selecione um nó para isolar caminhos reais do grafo.
+          Selecione uma tecnologia para ver suas integrações diretas.
         </p>
       </div>
 

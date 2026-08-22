@@ -8,25 +8,28 @@ export const technologyCategories = [
   {
     id: 'full-stack',
     label: 'Núcleo full stack',
-    description: 'Tecnologias que sustentam a maior parte dos produtos atuais.',
+    description:
+      'TypeScript, React, Next.js, Node.js, NestJS, Tailwind CSS e PostgreSQL no fluxo principal.',
     order: 1,
   },
   {
     id: 'data-contracts',
     label: 'Dados, contratos e serviços',
-    description: 'Persistência, modelagem e interfaces entre sistemas.',
+    description:
+      'Prisma, bancos e OpenAPI na modelagem e integração entre serviços.',
     order: 2,
   },
   {
     id: 'engineering-delivery',
     label: 'Engenharia e entrega',
-    description: 'Ferramentas para construir, testar, empacotar e operar.',
+    description:
+      'Git, Docker, Vite, Vitest e Electron para versionar, reproduzir, verificar e distribuir.',
     order: 3,
   },
   {
     id: 'complementary',
     label: 'Experiência complementar',
-    description: 'Ecossistemas usados em contextos específicos.',
+    description: 'Vue.js, Nuxt, Angular, Python e Go fora do núcleo principal.',
     order: 4,
   },
   {

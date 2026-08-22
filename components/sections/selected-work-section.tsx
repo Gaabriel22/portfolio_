@@ -26,7 +26,7 @@ export function SelectedWorkSection({
           className="m-0 max-w-[11ch] text-[clamp(2.75rem,7vw,7rem)] leading-[0.9] font-medium tracking-[-0.07em]"
           id="selected-work-title"
         >
-          Sistemas explicados por dentro.
+          Projetos com decisões verificáveis.
         </h2>
       </div>
 

@@ -17,14 +17,14 @@ describe('engineering sequence', () => {
     expect(
       panels.map((panel) => panel.querySelector('h3')?.textContent),
     ).toEqual([
-      'Problema e contexto.',
-      'Fronteiras executáveis.',
-      'Evidência antes da promessa.',
-      'Evolução sem adivinhação.',
+      '250 países antes da interface.',
+      'Dependências que falham no teste.',
+      'Três navegadores, uma entrega.',
+      'Contratos visíveis entre serviços.',
     ])
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
-      '#perfil',
-      '#stack',
+      '#atlasia',
+      '#nestjs-hexagonal-boilerplate',
       '#projetos',
       '#contato',
     ])

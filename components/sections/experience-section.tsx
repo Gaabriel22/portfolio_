@@ -40,7 +40,7 @@ export function ExperienceSection() {
             className="m-0 max-w-[12ch] text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.06em]"
             id="experience-title"
           >
-            Engenharia construída em contexto real.
+            SaaS, automações e suporte técnico.
           </h2>
         </div>
 

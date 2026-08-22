@@ -1,7 +1,11 @@
 import type { TrustedExternalLink } from '@/content'
 import { portfolioContent } from '@/content'
 
-const contactTopics = ['Produto', 'Arquitetura', 'Integração'] as const
+const contactTopics = [
+  'Aplicação web',
+  'API e integração',
+  'Automação e IA',
+] as const
 
 const visibleLinkLabels = {
   email: 'E-mail',
@@ -36,18 +40,19 @@ export function ContactSection() {
             className="m-0 max-w-[10ch] text-[clamp(3rem,7vw,7.5rem)] leading-[0.88] font-medium tracking-[-0.075em] text-balance"
             id="contact-title"
           >
-            Quer construir ou evoluir um produto digital?
+            Precisa de uma aplicação, integração ou automação?
           </h2>
           <p className="text-muted mt-8 mb-0 max-w-152 text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-[1.7]">
-            Compartilhe o contexto, os objetivos e as restrições. A conversa
-            acontece diretamente, sem formulário ou coleta de dados.
+            Se o desafio envolve interface, API, dados, operação ou IA, envie o
+            contexto por e-mail ou fale comigo no LinkedIn. Nenhum dado é
+            enviado por este site.
           </p>
         </div>
 
         <div className="grid self-end" data-contact-routes>
           <div className="border-border relative border-r pb-[clamp(3rem,7vw,6rem)]">
             <p className="text-muted m-0 font-mono text-xs tracking-[0.06em] uppercase">
-              Pontos de partida
+              Tipos de desafio
             </p>
             <ul
               className="mt-8 grid list-none gap-7 p-0"

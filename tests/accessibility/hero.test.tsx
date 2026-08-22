@@ -12,7 +12,7 @@ describe('portfolio hero', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Transformo problemas complexos em produtos digitais claros, rápidos e confiáveis.',
+        'Desenvolvo aplicações web, APIs e automações que conectam interface, dados e operação.',
       ),
     ).toBeInTheDocument()
     expect(
@@ -27,7 +27,7 @@ describe('portfolio hero', () => {
     render(<Hero />)
 
     expect(
-      screen.getByText('product.system').closest('[aria-hidden="true"]'),
+      screen.getByText('fullstack.delivery').closest('[aria-hidden="true"]'),
     ).toBeInTheDocument()
     expect(screen.queryByRole('list')).not.toBeInTheDocument()
   })

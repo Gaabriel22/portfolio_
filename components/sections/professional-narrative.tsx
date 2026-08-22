@@ -1,9 +1,9 @@
 import { portfolioContent } from '@/content'
 
 const scope = [
-  ['01', 'Entender', 'problema e contexto'],
-  ['02', 'Construir', 'interface, API e integração'],
-  ['03', 'Sustentar', 'qualidade e evolução'],
+  ['01', 'Mapear', 'fluxo, regras e integrações'],
+  ['02', 'Implementar', 'interface, API e dados'],
+  ['03', 'Verificar', 'testes, acessibilidade e desempenho'],
 ] as const
 
 export function ProfessionalNarrative() {
@@ -19,7 +19,7 @@ export function ProfessionalNarrative() {
           className="m-0 max-w-[11ch] text-[clamp(2.75rem,6vw,6rem)] leading-[0.94] font-medium tracking-[-0.06em] text-balance"
           id="narrative-title"
         >
-          Do problema ao sistema que evolui.
+          Frontend, backend e integrações na mesma entrega.
         </h2>
         <p className="text-accent mt-8 font-mono text-xs tracking-[0.08em] uppercase">
           {profile.location}

@@ -140,7 +140,7 @@ test('hero copy and actions fit representative initial viewports', async ({
     const controls = [
       page.getByRole('heading', { level: 1 }),
       page.getByText(
-        'Transformo problemas complexos em produtos digitais claros, rápidos e confiáveis.',
+        'Desenvolvo aplicações web, APIs e automações que conectam interface, dados e operação.',
       ),
       page.getByRole('link', { name: 'Conhecer meu trabalho' }),
       page.getByRole('link', { name: 'Conversar sobre um projeto' }),

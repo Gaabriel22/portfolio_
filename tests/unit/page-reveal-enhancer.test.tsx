@@ -105,7 +105,7 @@ describe('page reveal enhancer', () => {
     expect(nodes).toHaveLength(10)
     expect(nodes.every((node) => node.style.opacity === '')).toBe(true)
     expect(nodes.every((node) => node.style.transform === '')).toBe(true)
-    expect(html).toContain('Sistemas explicados por dentro.')
+    expect(html).toContain('Projetos com decisões verificáveis.')
   })
 
   it('reveals once and clears temporary presentation styles on completion', async () => {

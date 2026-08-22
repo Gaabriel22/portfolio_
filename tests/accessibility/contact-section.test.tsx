@@ -10,7 +10,7 @@ describe('portfolio contact section', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'Quer construir ou evoluir um produto digital?',
+        name: 'Precisa de uma aplicação, integração ou automação?',
       }),
     ).toBeInTheDocument()
     expect(

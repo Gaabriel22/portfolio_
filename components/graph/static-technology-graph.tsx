@@ -33,12 +33,12 @@ export function StaticTechnologyGraph() {
           className="m-0 max-w-[11ch] text-[clamp(2.75rem,6vw,5.75rem)] leading-[0.94] font-medium tracking-[-0.06em]"
           id="stack-title"
         >
-          Stack como sistema, não inventário.
+          Uma stack, do componente ao banco.
         </h2>
         <p className="text-muted m-0 max-w-(--measure) self-end text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-[1.7]">
-          As tecnologias aparecem pelas relações que sustentam interface,
-          serviços, dados, qualidade e entrega. Cada rota abaixo existe no
-          modelo, sem conexões decorativas.
+          TypeScript conecta React e Next.js; Node.js sustenta NestJS; Prisma
+          liga os serviços ao PostgreSQL. Vitest, Docker e OpenAPI entram onde
+          contratos, testes e ambientes precisam ser reproduzíveis.
         </p>
       </div>
 

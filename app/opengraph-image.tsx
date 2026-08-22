@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
             textTransform: 'uppercase',
           }}
         >
-          Engenharia de produto digital
+          Aplicações · APIs · Automações
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -79,7 +79,7 @@ export default function OpenGraphImage() {
             justifyContent: 'space-between',
           }}
         >
-          <span>Aplicações · APIs · Automações · IA</span>
+          <span>Next.js · NestJS · Integrações · IA</span>
           <span style={{ color: '#65a9ff' }}>gabrielamaral.vercel.app</span>
         </div>
 

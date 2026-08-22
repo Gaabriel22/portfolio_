@@ -11,7 +11,7 @@ describe('professional narrative and experience', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'Do problema ao sistema que evolui.',
+        name: 'Frontend, backend e integrações na mesma entrega.',
       }),
     ).toBeInTheDocument()
     expect(
@@ -48,7 +48,7 @@ describe('professional narrative and experience', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'Engenharia construída em contexto real.',
+        name: 'SaaS, automações e suporte técnico.',
       }),
     ).toBeInTheDocument()
     expect(

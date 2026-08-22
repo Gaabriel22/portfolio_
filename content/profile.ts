@@ -6,11 +6,11 @@ export const profile = {
   location: 'São Paulo, SP, Brasil',
   language: 'pt-BR',
   proposition:
-    'Transformo problemas complexos em produtos digitais claros, rápidos e confiáveis.',
+    'Desenvolvo aplicações web, APIs e automações que conectam interface, dados e operação.',
   summary: [
     'Construo aplicações web, APIs, automações, integrações de sistemas e produtos com recursos de inteligência artificial.',
     'Atuo do entendimento do problema e da arquitetura ao frontend, backend, integrações e qualidade da entrega.',
-    'Busco software claro para quem usa, sustentável para quem mantém e preparado para evoluir.',
+    'Uso contratos tipados, testes automatizados e observabilidade para tornar implementação, operação e evolução verificáveis.',
   ],
   workIntent: 'Conhecer meu trabalho',
   contactIntent: 'Conversar sobre um projeto',
