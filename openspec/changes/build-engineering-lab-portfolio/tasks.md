@@ -159,17 +159,17 @@
 
 ## 15. SEO, AI discovery, and structured data
 
-- [ ] 15.1 Implement canonical production metadata, Portuguese title and description, robots directives, Open Graph/Twitter fields, icons, and a permanent social image using current Next.js conventions.
-- [ ] 15.2 Implement `robots.ts` and `sitemap.ts` with the canonical origin, only indexable routes, and explicit non-blocking of `OAI-SearchBot`.
-- [ ] 15.3 Review visible copy for clear people-first professional and project passages that remain accurate when extracted without adding hidden AI-only text.
-- [ ] 15.4 Implement stable server-rendered JSON-LD `@graph` entities for `Person`, `WebSite`, and `ProfilePage`, plus conditional visible `CreativeWork` entries.
-- [ ] 15.5 Implement safe JSON-LD serialization that escapes `<` and excludes private, unknown, disabled, or unsupported properties.
-- [ ] 15.6 Add automated tests for metadata, canonical origin, social image, robots, sitemap, crawler access, JSON-LD IDs, schema-content parity, and disabled projects.
+- [x] 15.1 Implement canonical production metadata, Portuguese title and description, robots directives, Open Graph/Twitter fields, icons, and a permanent social image using current Next.js conventions.
+- [x] 15.2 Implement `robots.ts` and `sitemap.ts` with the canonical origin, only indexable routes, and explicit non-blocking of `OAI-SearchBot`.
+- [x] 15.3 Review visible copy for clear people-first professional and project passages that remain accurate when extracted without adding hidden AI-only text.
+- [x] 15.4 Implement stable server-rendered JSON-LD `@graph` entities for `Person`, `WebSite`, and `ProfilePage`, plus conditional visible `CreativeWork` entries.
+- [x] 15.5 Implement safe JSON-LD serialization that escapes `<` and excludes private, unknown, disabled, or unsupported properties.
+- [x] 15.6 Add automated tests for metadata, canonical origin, social image, robots, sitemap, crawler access, JSON-LD IDs, schema-content parity, and disabled projects.
 - [ ] 15.7 Validate the rendered production JSON-LD with Schema.org Validator and Google's Rich Results Test, recording errors, warnings, and supported-feature scope.
 - [ ] 15.8 Run a production crawl/link check and Lighthouse SEO, requiring zero broken public links, no temporary metadata, and SEO 100.
-- [ ] 15.9 Document that Google needs no special AI schema and ignores `llms.txt`, and do not add speculative GEO artifacts without an approved consumer.
+- [x] 15.9 Document that Google needs no special AI schema and ignores `llms.txt`, and do not add speculative GEO artifacts without an approved consumer.
 - [ ] 15.10 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, SEO/schema tests, Playwright crawler/no-JavaScript checks, Lighthouse SEO, and `npm run build`.
-- [ ] 15.11 Record exact SEO, AI-discovery, and schema evidence and confirm the diff is limited to discoverability before the checkpoint commit.
+- [x] 15.11 Record exact SEO, AI-discovery, and schema evidence and confirm the diff is limited to discoverability before the checkpoint commit.
 
 ## 16. Security hardening
 

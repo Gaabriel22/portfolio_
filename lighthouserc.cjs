@@ -6,7 +6,6 @@ module.exports = {
       url: ['http://127.0.0.1:3100/'],
       numberOfRuns: 3,
       settings: {
-        preset: 'perf',
         formFactor: 'mobile',
         screenEmulation: {
           mobile: true,

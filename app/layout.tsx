@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Bricolage_Grotesque, IBM_Plex_Mono } from 'next/font/google'
+import { rootMetadata } from '@/lib/seo/metadata'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -15,15 +16,7 @@ const plexMono = IBM_Plex_Mono({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://gabrielamaral.vercel.app'),
-  title: 'Gabriel Amaral | Desenvolvedor Full Stack',
-  description:
-    'Portfólio de Gabriel Amaral, desenvolvedor Full Stack em São Paulo.',
-  alternates: {
-    canonical: '/',
-  },
-}
+export const metadata: Metadata = rootMetadata
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (

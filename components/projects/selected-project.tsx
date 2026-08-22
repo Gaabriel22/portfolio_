@@ -24,6 +24,7 @@ export function SelectedProject({ index, project }: SelectedProjectProps) {
   return (
     <article
       className="border-border border-t py-[clamp(4rem,10vw,8rem)]"
+      id={project.id}
       aria-labelledby={titleId}
       aria-describedby={describedBy}
       data-selected-project={project.id}
