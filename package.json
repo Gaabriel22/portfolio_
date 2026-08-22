@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:accessibility": "vitest run tests/accessibility",
+    "test:security": "vitest run tests/unit/security-hardening.test.ts && playwright test tests/e2e/security.spec.ts --project=chromium-desktop --reporter=list",
     "test:e2e": "playwright test --grep-invert \"@visual|@profile\"",
     "test:profile": "playwright test --project=chromium-desktop --workers=1 --grep \"@profile\" --reporter=list",
     "test:visual": "playwright test --project=chromium-desktop --workers=3 --grep \"@visual\" --reporter=list",

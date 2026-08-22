@@ -3,13 +3,7 @@ import type {
   Project,
   TrustedExternalLink,
 } from '@/content/types'
-
-const allowedHttpsHosts = new Set([
-  'atlasia-world.vercel.app',
-  'github.com',
-  'linkedin.com',
-  'www.linkedin.com',
-])
+import { isAllowedPublicUrl } from '@/lib/security/trusted-origins'
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(`Invalid portfolio content: ${message}`)
@@ -44,17 +38,7 @@ function validateTrustedLink(link: TrustedExternalLink) {
   }
 
   assertRequiredText(link.label, `link "${link.id}" label`)
-  assert(
-    url.protocol === 'https:' || url.protocol === 'mailto:',
-    `link "${link.id}" uses disallowed protocol "${url.protocol}"`,
-  )
-
-  if (url.protocol === 'https:') {
-    assert(
-      allowedHttpsHosts.has(url.hostname),
-      `link "${link.id}" uses untrusted host "${url.hostname}"`,
-    )
-  }
+  assert(isAllowedPublicUrl(url), `link "${link.id}" is not trusted`)
 
   if (url.protocol === 'mailto:') {
     assert(

@@ -54,9 +54,23 @@ describe('portfolio content validation', () => {
       },
     ]
 
-    expect(() => validatePortfolioContent(content)).toThrow(
-      /disallowed protocol/,
-    )
+    expect(() => validatePortfolioContent(content)).toThrow(/is not trusted/)
+  })
+
+  it('rejects an HTTPS URL on an unapproved host', () => {
+    const content = cloneContent()
+    content.profile.links = [
+      ...content.profile.links,
+      {
+        id: 'untrusted-link',
+        kind: 'demo',
+        label: 'Untrusted link',
+        href: 'https://example.com/',
+        openInNewTab: true,
+      },
+    ]
+
+    expect(() => validatePortfolioContent(content)).toThrow(/is not trusted/)
   })
 
   it('removes disabled projects without empty positions', () => {

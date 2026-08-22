@@ -173,15 +173,15 @@
 
 ## 16. Security hardening
 
-- [ ] 16.1 Create a static-site threat checklist covering injection, unsafe URLs, framing, content-type confusion, referrer leakage, overbroad permissions, dependency compromise, secret exposure, and unapproved network calls.
-- [ ] 16.2 Implement HTTPS expectations, HSTS deployment plan, `X-Content-Type-Options`, strict `Referrer-Policy`, minimal `Permissions-Policy`, and frame protection.
-- [ ] 16.3 Implement the narrow CSP in report-only mode and test all production fonts, icons, scripts, JSON-LD, images, Motion, GSAP, and Next.js runtime behavior.
-- [ ] 16.4 Resolve CSP violations, document any constrained inline compatibility exception, prohibit production `unsafe-eval`, and move the tested policy to enforcement.
-- [ ] 16.5 Add automated checks for required headers, CSP directives, safe external links, allowed URL schemes, mixed content, runtime CDN absence, prohibited execution patterns, and public secret exposure.
-- [ ] 16.6 Run production and development dependency audits separately, remediate deliberately, and do not use `npm audit fix --force`.
-- [ ] 16.7 Exercise the full production flow while asserting zero unexpected CSP, console, page, network, or mixed-content error.
-- [ ] 16.8 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, security tests, Playwright security flow, dependency audits, and `npm run build`.
-- [ ] 16.9 Record exact security evidence and residual risks and confirm the diff is limited to hardening before the checkpoint commit.
+- [x] 16.1 Create a static-site threat checklist covering injection, unsafe URLs, framing, content-type confusion, referrer leakage, overbroad permissions, dependency compromise, secret exposure, and unapproved network calls.
+- [x] 16.2 Implement HTTPS expectations, HSTS deployment plan, `X-Content-Type-Options`, strict `Referrer-Policy`, minimal `Permissions-Policy`, and frame protection.
+- [x] 16.3 Implement the narrow CSP in report-only mode and test all production fonts, icons, scripts, JSON-LD, images, Motion, GSAP, and Next.js runtime behavior.
+- [x] 16.4 Resolve CSP violations, document any constrained inline compatibility exception, prohibit production `unsafe-eval`, and move the tested policy to enforcement.
+- [x] 16.5 Add automated checks for required headers, CSP directives, safe external links, allowed URL schemes, mixed content, runtime CDN absence, prohibited execution patterns, and public secret exposure.
+- [x] 16.6 Run production and development dependency audits separately, remediate deliberately, and do not use `npm audit fix --force`.
+- [x] 16.7 Exercise the full production flow while asserting zero unexpected CSP, console, page, network, or mixed-content error.
+- [x] 16.8 Run `npm run format:check`, `npm run lint`, `npm run typecheck`, security tests, Playwright security flow, dependency audits, and `npm run build`.
+- [x] 16.9 Record exact security evidence and residual risks and confirm the diff is limited to hardening before the checkpoint commit.
 
 ## 17. Performance optimization and Lighthouse
 
